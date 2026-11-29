@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Check, Copy, AlertCircle, CheckCircle2, ArrowRight, ArrowUpRight, Github, Linkedin, Code2 } from 'lucide-react';
+import { Check, Copy, AlertCircle, CheckCircle2, ArrowRight, ArrowUpRight, Github, Linkedin, Code2, Newspaper } from 'lucide-react';
 import { SectionHeading } from '../Common/UI';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { PROFILE } from '../../config/profile';
@@ -296,9 +296,9 @@ export const ContactSection: React.FC = () => {
                 VERIFIED NODES
               </span>
 
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <a
-                  href="https://www.linkedin.com/in/sabiralidev/"
+                  href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between border border-white/[0.08] px-3 py-3 text-zinc-300 transition-colors hover:border-white/25 hover:text-white group"
@@ -311,7 +311,7 @@ export const ContactSection: React.FC = () => {
                 </a>
 
                 <a
-                  href="https://github.com/sabiralidev"
+                  href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between border border-white/[0.08] px-3 py-3 text-zinc-300 transition-colors hover:border-white/25 hover:text-white group"
@@ -332,6 +332,19 @@ export const ContactSection: React.FC = () => {
                   <div className="flex items-center gap-2.5">
                     <Code2 size={16} />
                     <span className="text-xs font-bold">DEV.to</span>
+                  </div>
+                  <ArrowUpRight size={14} className="text-zinc-500 group-hover:text-white transition-colors" />
+                </a>
+
+                <a
+                  href={PROFILE.substack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between border border-white/[0.08] px-3 py-3 text-zinc-300 transition-colors hover:border-white/25 hover:text-white group"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Newspaper size={16} />
+                    <span className="text-xs font-bold">Substack</span>
                   </div>
                   <ArrowUpRight size={14} className="text-zinc-500 group-hover:text-white transition-colors" />
                 </a>
