@@ -12,6 +12,7 @@ import {
   Layers,
   Linkedin,
   Network,
+  Newspaper,
   Server,
   Wind,
 } from 'lucide-react';
@@ -59,6 +60,7 @@ const socialLinks: { name: string; href: string; Icon: LucideIcon }[] = [
     href: PROFILE.linkedin,
     Icon: Linkedin,
   },
+  { name: 'Substack', href: PROFILE.substack, Icon: Newspaper },
   { name: 'DEV Community', href: PROFILE.devto, Icon: Code2 },
 ];
 
