@@ -9,6 +9,7 @@ export const PROFILE = {
   image: `${SITE_URL}/Sabir.png`,
   github: 'https://github.com/sabiralidev',
   linkedin: 'https://www.linkedin.com/in/sabiralidev/',
+  substack: 'https://substack.com/@sabiralidev',
   devto: 'https://dev.to/sabiralidev',
   facebook: 'https://www.facebook.com/sabiralidev',
   instagram: 'https://www.instagram.com/sabiralidev',
@@ -18,5 +19,6 @@ export const PROFILE = {
 export const VERIFIED_SAME_AS = [
   PROFILE.github,
   PROFILE.linkedin,
+  PROFILE.substack,
   PROFILE.devto,
 ] as const;
