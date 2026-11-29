@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Github, Linkedin, Mail, ChevronUp, Code2 } from 'lucide-react';
+import { Github, Linkedin, Mail, ChevronUp, Code2, Newspaper } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MonogramLogo } from '../Common/MonogramLogo';
@@ -100,6 +100,15 @@ export const Footer: React.FC = () => {
                 className="flex h-10 w-10 items-center justify-center border border-white/10 text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
               >
                 <Code2 size={16} />
+              </a>
+              <a
+                href={PROFILE.substack}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Substack Newsletter"
+                className="flex h-10 w-10 items-center justify-center border border-white/10 text-zinc-400 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Newspaper size={16} />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
