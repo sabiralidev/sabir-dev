@@ -189,7 +189,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             id="hero-title"
             tabIndex={-1}
             aria-label="Sabir Ali"
-            className="font-display flex flex-wrap items-baseline justify-center gap-x-[0.16em] bg-gradient-to-b from-[#F5F6F8] via-[#9EA3A8] to-[#E8EAEC] bg-clip-text text-[clamp(4rem,10vw,7.8rem)] font-bold leading-[0.88] tracking-[-0.075em] text-transparent outline-none focus-visible:ring-2 focus-visible:ring-white/80 lg:justify-start"
+            className="font-display flex flex-wrap items-baseline justify-center gap-x-[0.16em] bg-gradient-to-b from-[#F5F6F8] via-[#9EA3A8] to-[#E8EAEC] bg-clip-text text-[clamp(4rem,10vw,7.8rem)] font-bold leading-[0.88] tracking-[-0.075em] text-transparent outline-none focus-visible:outline-none lg:justify-start"
           >
             <span className="inline-flex overflow-hidden pb-[0.08em]">
               {nameLetters('SABIR')}
