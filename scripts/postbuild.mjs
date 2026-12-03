@@ -82,12 +82,12 @@ function replaceMetadata(html, { title, description, canonical, noindex = false,
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  '@id': 'https://sabir-dev.vercel.app/#person',
+  '@id': 'https://sabiralidev.com/#person',
   name: 'Sabir Ali',
   alternateName: 'SabirAliDev',
   jobTitle: 'Full-Stack Engineer',
-  url: 'https://sabir-dev.vercel.app/',
-  image: 'https://sabir-dev.vercel.app/Sabir.png',
+  url: 'https://sabiralidev.com/',
+  image: 'https://sabiralidev.com/Sabir.png',
   description: 'Sabir Ali is a Full-Stack Engineer working with MERN technologies, Next.js, backend APIs, databases and AI integrations.',
   address: { '@type': 'PostalAddress', addressCountry: 'PK' },
   sameAs: [
@@ -119,29 +119,29 @@ const homepageJsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    '@id': 'https://sabir-dev.vercel.app/#profile',
-    url: 'https://sabir-dev.vercel.app/',
+    '@id': 'https://sabiralidev.com/#profile',
+    url: 'https://sabiralidev.com/',
     name: 'Sabir Ali | Full-Stack Engineer',
     description: 'Professional portfolio of Sabir Ali, a Full-Stack Engineer.',
-    mainEntity: { '@id': 'https://sabir-dev.vercel.app/#person' },
+    mainEntity: { '@id': 'https://sabiralidev.com/#person' },
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': 'https://sabir-dev.vercel.app/#website',
-    url: 'https://sabir-dev.vercel.app/',
+    '@id': 'https://sabiralidev.com/#website',
+    url: 'https://sabiralidev.com/',
     name: 'SabirAliDev',
     inLanguage: 'en',
-    publisher: { '@id': 'https://sabir-dev.vercel.app/#person' },
+    publisher: { '@id': 'https://sabiralidev.com/#person' },
   },
 ];
 
 await writeFile(
   baseHtmlPath,
   replaceMetadata(baseHtml, {
-    title: 'Sabir Ali | Full Stack Engineer | SabirAliDev',
+    title: 'Sabir Ali | Full-Stack Engineer | SabirAliDev',
     description: 'Sabir Ali is a Full-Stack Engineer building scalable web applications, modern MERN systems, and AI-integrated solutions.',
-    canonical: 'https://sabir-dev.vercel.app/',
+    canonical: 'https://sabiralidev.com/',
     type: 'profile',
     jsonLd: homepageJsonLd,
     shell: homepageShell,
@@ -149,7 +149,7 @@ await writeFile(
 );
 
 for (const page of pages) {
-  const canonical = `https://sabir-dev.vercel.app/projects/${page.slug}`;
+  const canonical = `https://sabiralidev.com/projects/${page.slug}`;
   const shell = `
 <main>
   <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a></nav>
@@ -166,7 +166,7 @@ for (const page of pages) {
       name: page.title.replace(' | Sabir Ali Project', ''),
       description: page.description,
       url: canonical,
-      author: { '@id': 'https://sabir-dev.vercel.app/#person' },
+      author: { '@id': 'https://sabiralidev.com/#person' },
       inLanguage: 'en',
     },
     {
@@ -176,7 +176,7 @@ for (const page of pages) {
       url: canonical,
       name: page.title,
       description: page.description,
-      isPartOf: { '@id': 'https://sabir-dev.vercel.app/#website' },
+      isPartOf: { '@id': 'https://sabiralidev.com/#website' },
     },
     {
       '@context': 'https://schema.org',
@@ -187,13 +187,13 @@ for (const page of pages) {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://sabir-dev.vercel.app/',
+          item: 'https://sabiralidev.com/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Projects',
-          item: 'https://sabir-dev.vercel.app/#projects',
+          item: 'https://sabiralidev.com/#projects',
         },
         {
           '@type': 'ListItem',
@@ -222,7 +222,7 @@ for (const page of pages) {
 const notFoundHtml = replaceMetadata(baseHtml, {
   title: '404 | Sabir Ali',
   description: 'The requested page could not be found.',
-  canonical: 'https://sabir-dev.vercel.app/404',
+  canonical: 'https://sabiralidev.com/404',
   noindex: true,
   shell: '<main><h1>404 — Page not found</h1><p>The requested page could not be found.</p><a href="/">Back to portfolio</a></main>',
 });
