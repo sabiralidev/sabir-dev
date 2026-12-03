@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sabir-dev.vercel.app/</loc>
+    <loc>https://sabiralidev.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sabir-dev.vercel.app/projects/enterprise-e-commerce-hub</loc>
+    <loc>https://sabiralidev.com/projects/enterprise-e-commerce-hub</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sabir-dev.vercel.app/projects/ai-world-tech-platform</loc>
+    <loc>https://sabiralidev.com/projects/ai-world-tech-platform</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
