@@ -9,7 +9,7 @@ import type {
 export const EXPERIENCES: Experience[] = [
   {
     id: "exp1",
-    role: "Full Stack Engineer",
+    role: "Full-Stack Engineer",
     company: "NACTA and NIFTAC | Full-Time, Internship | On-Site",
     period: "Jan 2026 to Present",
     description: [
