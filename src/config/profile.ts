@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://sabir-dev.vercel.app';
+export const SITE_URL = 'https://sabiralidev.com';
 
 export const PROFILE = {
   name: 'Sabir Ali',
