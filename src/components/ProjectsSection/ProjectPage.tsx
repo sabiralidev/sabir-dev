@@ -18,7 +18,7 @@ export const ProjectPage: React.FC = () => {
   if (!project) return <Navigate to="/404" replace />;
 
   const isEcommerce = project.id === 'proj1';
-  const canonical = `https://sabir-dev.vercel.app/projects/${slug}`;
+  const canonical = `https://sabiralidev.com/projects/${slug}`;
   const title = `${project.title} | Sabir Ali Project`;
   const description = isEcommerce
     ? 'A MERN e-commerce application with Redux Toolkit, Stripe, real-time inventory synchronization and resilient checkout workflows.'
@@ -32,8 +32,8 @@ export const ProjectPage: React.FC = () => {
         canonical={canonical}
         type="article"
         breadcrumbs={[
-          { name: 'Home', item: 'https://sabir-dev.vercel.app/' },
-          { name: 'Projects', item: 'https://sabir-dev.vercel.app/#projects' },
+          { name: 'Home', item: 'https://sabiralidev.com/' },
+          { name: 'Projects', item: 'https://sabiralidev.com/#projects' },
           { name: project.title, item: canonical },
         ]}
         jsonLd={[
@@ -44,7 +44,7 @@ export const ProjectPage: React.FC = () => {
             name: project.title,
             description,
             url: canonical,
-            author: { '@id': 'https://sabir-dev.vercel.app/#person' },
+            author: { '@id': 'https://sabiralidev.com/#person' },
             inLanguage: 'en',
             keywords: project.stack.join(', '),
           },
@@ -55,7 +55,7 @@ export const ProjectPage: React.FC = () => {
             url: canonical,
             name: title,
             description,
-            isPartOf: { '@id': 'https://sabir-dev.vercel.app/#website' },
+            isPartOf: { '@id': 'https://sabiralidev.com/#website' },
             breadcrumb: { '@id': `${canonical}#breadcrumb` },
           },
         ]}
