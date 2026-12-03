@@ -16,7 +16,7 @@ type SEOProps = {
   breadcrumbs?: BreadcrumbItem[];
 };
 
-const SITE_URL = 'https://sabir-dev.vercel.app';
+const SITE_URL = 'https://sabiralidev.com';
 
 const setMeta = (selector: string, attributes: Record<string, string>) => {
   let element = document.head.querySelector(selector) as HTMLMetaElement | null;
