@@ -11,7 +11,6 @@
 ![Live demo](https://img.shields.io/badge/Live_Demo-sabir--dev.vercel.app-111)
 
 </div>
-
 ---
 
 ## 👋 About Me
