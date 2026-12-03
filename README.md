@@ -1,6 +1,6 @@
 <div align="center">
 
-# Sabir Ali | Full Stack Engineer
+# Sabir Ali | Full-Stack Engineer
 
 ### Full-Stack Engineer building scalable web architectures.
 
@@ -35,7 +35,7 @@ As a Full-Stack Engineer, I work across MERN stack platforms, backend APIs, data
 - 💼 **LinkedIn:** [linkedin.com/in/sabiralidev](https://www.linkedin.com/in/sabiralidev/)
 - 💻 **GitHub:** [github.com/sabiralidev](https://github.com/sabiralidev)
 - ✍️ **DEV:** [dev.to/sabiralidev](https://dev.to/sabiralidev)
-- 🌐 **Portfolio:** [sabir-dev.vercel.app](https://sabir-dev.vercel.app)
+- 🌐 **Portfolio:** [sabiralidev.com](https://sabiralidev.com)
 
 ---
 
