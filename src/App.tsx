@@ -183,9 +183,9 @@ const PortfolioPage: React.FC = () => {
   return (
     <div className="relative min-h-screen overflow-clip bg-[#050505] text-white">
       <SEO
-        title="Sabir Ali | Full Stack Engineer | SabirAliDev"
+        title="Sabir Ali | Full-Stack Engineer | SabirAliDev"
         description="Sabir Ali is a Full-Stack Engineer building scalable web applications, modern MERN systems, and AI-integrated solutions."
-        canonical="https://sabir-dev.vercel.app/"
+        canonical="https://sabiralidev.com/"
         type="profile"
         jsonLd={[
           {
@@ -207,20 +207,20 @@ const PortfolioPage: React.FC = () => {
           {
             '@context': 'https://schema.org',
             '@type': 'ProfilePage',
-            '@id': 'https://sabir-dev.vercel.app/#profile',
-            url: 'https://sabir-dev.vercel.app/',
+            '@id': 'https://sabiralidev.com/#profile',
+            url: 'https://sabiralidev.com/',
             name: 'Sabir Ali | Full-Stack Engineer',
             description: 'Professional portfolio of Sabir Ali, a Full-Stack Engineer.',
-            mainEntity: { '@id': 'https://sabir-dev.vercel.app/#person' },
+            mainEntity: { '@id': 'https://sabiralidev.com/#person' },
           },
           {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
-            '@id': 'https://sabir-dev.vercel.app/#website',
-            url: 'https://sabir-dev.vercel.app/',
+            '@id': 'https://sabiralidev.com/#website',
+            url: 'https://sabiralidev.com/',
             name: 'SabirAliDev',
             inLanguage: 'en',
-            publisher: { '@id': 'https://sabir-dev.vercel.app/#person' },
+            publisher: { '@id': 'https://sabiralidev.com/#person' },
           },
         ]}
       />
@@ -272,7 +272,7 @@ const NotFoundPage: React.FC = () => (
     <SEO
       title="404 | Sabir Ali"
       description="The requested page could not be found."
-      canonical="https://sabir-dev.vercel.app/404"
+      canonical="https://sabiralidev.com/404"
       noindex
     />
     <div className="max-w-lg">
