@@ -125,7 +125,9 @@ export const ProjectsSection: React.FC = () => {
                     <div className="project-image-depth absolute inset-0">
                       <img
                         src={projectImages[idx] || projectImages[0]}
-                        alt={project.title}
+                        alt={idx === 0
+                          ? 'Enterprise E-Commerce Hub MERN application interface'
+                          : 'AI World Tech Platform investment dashboard interface'}
                         className="h-full w-full object-contain"
                         loading="lazy"
                         decoding="async"
