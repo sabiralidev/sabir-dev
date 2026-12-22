@@ -31,8 +31,18 @@ export function Sculpture() {
           aria-label="Copper trefoil sculpture. Drag or use the left and right arrow keys to rotate."
         />
       </div>
+      <img
+        className="hero-portrait"
+        src="/Sabir.webp"
+        width={992}
+        height={1030}
+        fetchPriority="high"
+        alt="Sabir Ali"
+      />
       <div className="caption">
-        <MoveHorizontal /> Drag to rotate
+        <span>
+          <MoveHorizontal /> Drag to rotate
+        </span>
         {!reduced && (
           <button
             aria-label={paused ? 'Play sculpture' : 'Pause sculpture'}

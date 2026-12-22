@@ -12,8 +12,18 @@ function verify(html, url) {
   assert.ok(html.includes(`property="og:url" content="${url}"`));
   assert.match(html, /<h1>/);
   assert.doesNotMatch(html, /preloader-shell/);
-  if (url !== site + '/about') assert.doesNotMatch(html, /href="\/Sabir.webp"/);
+  if (![site + '/', site + '/about'].includes(url))
+    assert.doesNotMatch(html, /href="\/Sabir.webp"/);
 }
+
+test('hero portrait is present before JavaScript and prioritized', async () => {
+  const portrait = home.match(/<img [^>]*class="hero-portrait"[^>]*>/)?.[0];
+  assert.ok(portrait);
+  assert.match(portrait, /src="\/Sabir\.webp"/);
+  assert.match(portrait, /fetchPriority="high"/i);
+  assert.match(portrait, /alt="Sabir Ali"/);
+  await access('dist/Sabir.webp');
+});
 
 const sections = ['/work', '/about', '/experience', '/contact'];
 for (const path of sections) {
