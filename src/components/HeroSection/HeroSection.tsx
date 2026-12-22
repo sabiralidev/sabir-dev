@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import gsap from 'gsap';
 import {
   ArrowDown,
@@ -20,11 +20,6 @@ import type { LucideIcon } from 'lucide-react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { MagneticLink, Tooltip } from '../Common/UI';
 import { PROFILE } from '../../config/profile';
-
-interface HeroSectionProps {
-  introComplete?: boolean;
-  animateEntrance?: boolean;
-}
 
 const nameLetters = (word: string) =>
   Array.from(word).map((letter, index) => (
@@ -64,68 +59,9 @@ const socialLinks: { name: string; href: string; Icon: LucideIcon }[] = [
   { name: 'DEV Community', href: PROFILE.devto, Icon: Code2 },
 ];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  introComplete = true,
-  animateEntrance = true,
-}) => {
+export const HeroSection: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
-  const heroRef = useRef<HTMLElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero || !introComplete || !animateEntrance || prefersReducedMotion) return;
-
-    const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    timeline
-      .fromTo(
-        hero.querySelectorAll<HTMLElement>('[data-hero-reveal]'),
-        { y: 22, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.1, clearProps: 'all' }
-      )
-      .fromTo(
-        hero.querySelectorAll<HTMLElement>('.hero-name-letter'),
-        { yPercent: 110, autoAlpha: 0 },
-        {
-          yPercent: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          stagger: 0.045,
-          clearProps: 'all',
-        },
-        '-=0.55'
-      )
-      .fromTo(
-        photoRef.current,
-        { scale: 0.96, autoAlpha: 0 },
-        { scale: 1, autoAlpha: 1, duration: 1, clearProps: 'all' },
-        '-=0.65'
-      );
-
-    const counters = hero.querySelectorAll<HTMLElement>('[data-stat-count]');
-    counters.forEach((element) => {
-      const target = Number(element.dataset.statCount);
-      const suffix = element.dataset.statSuffix ?? '';
-      const counter = { value: 0 };
-      element.textContent = `0${suffix}`;
-      timeline.to(
-        counter,
-        {
-          value: target,
-          duration: 1.1,
-          ease: 'power2.out',
-          onUpdate: () => {
-            element.textContent = `${Math.round(counter.value)}${suffix}`;
-          },
-        },
-        '-=0.75'
-      );
-    });
-
-    return () => {
-      timeline.kill();
-    };
-  }, [animateEntrance, introComplete, prefersReducedMotion]);
 
   const handlePhotoPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const photo = photoRef.current;
@@ -158,7 +94,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      ref={heroRef}
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0A0A0B] px-5 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28 lg:justify-center lg:px-16 lg:pt-36 xl:px-20"
     >
       <div

@@ -22,7 +22,7 @@ export const ContactSection: React.FC = () => {
   const [touched, setTouched] = useState({ name: false, email: false, message: false });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [sendError, setSendError] = useState(false);
+  const [sendError, setSendError] = useState('');
   const [isCopied, setIsCopied] = useState(false);
   const [copyError, setCopyError] = useState('');
 
@@ -136,16 +136,16 @@ export const ContactSection: React.FC = () => {
   const validateField = (name: string, value: string) => {
     let error = '';
     if (name === 'name') {
-      if (!value.trim()) error = 'Payload identity required';
-      else if (value.trim().length < 2) error = 'Identify with at least 2 characters';
+      if (!value.trim()) error = 'Enter your name';
+      else if (value.trim().length < 2) error = 'Use at least 2 characters';
     }
     if (name === 'email') {
-      if (!value.trim()) error = 'Dispatch protocol required';
-      else if (!/\S+@\S+\.\S+/.test(value)) error = 'Invalid email communication protocol';
+      if (!value.trim()) error = 'Enter your email';
+      else if (!/\S+@\S+\.\S+/.test(value)) error = 'Enter a valid email address';
     }
     if (name === 'message') {
-      if (!value.trim()) error = 'Payload transmission data required';
-      else if (value.trim().length < 10) error = 'Minimum 10 characters for transmission';
+      if (!value.trim()) error = 'Enter your message';
+      else if (value.trim().length < 10) error = 'Use at least 10 characters';
     }
     return error;
   };
@@ -184,8 +184,9 @@ export const ContactSection: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const allTouched = { name: true, email: true, message: true };
     setTouched(allTouched);
 
@@ -199,14 +200,15 @@ export const ContactSection: React.FC = () => {
 
     if (!newErrors.name && !newErrors.email && !newErrors.message) {
       setIsSubmitting(true);
-      setSendError(false);
+      setSendError('');
 
       fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, website: new FormData(e.currentTarget).get('website') }),
       })
         .then((response) => {
+          if (response.status === 429) throw new Error('rate-limited');
           if (!response.ok) {
             throw new Error(`Contact request failed with status ${response.status}`);
           }
@@ -224,7 +226,9 @@ export const ContactSection: React.FC = () => {
         .catch((err) => {
           console.error('Unable to send contact message:', err);
           setIsSubmitting(false);
-          setSendError(true);
+          setSendError(err instanceof Error && err.message === 'rate-limited'
+            ? 'Too many messages. Please wait ten minutes or email me'
+            : 'We couldn’t send your message right now. Please try again later or email me');
         });
     }
   };
@@ -355,19 +359,20 @@ export const ContactSection: React.FC = () => {
           <div ref={formColRef} className="lg:col-span-7">
             <div className="relative border border-white/[0.1] bg-[#101010] p-5 sm:p-8 lg:p-10">
               {isSuccess ? (
-                <div className="flex flex-col items-center justify-center space-y-6 py-16 text-center">
+                <div role="status" className="flex flex-col items-center justify-center space-y-6 py-16 text-center">
                 <div className="flex h-14 w-14 items-center justify-center border border-white/20 text-[#e5e5e5]">
                     <CheckCircle2 size={32} />
                   </div>
                   <h3 className="text-3xl font-black tracking-tight text-white">
-                    Transmission Dispatched
+                    Message sent
                   </h3>
                   <p className="text-zinc-400 text-sm max-w-sm font-light">
-                    Your transmission payload has been successfully delivered. I will review specifications and respond promptly.
+                    Thank you for reaching out. I’ll reply as soon as I can.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-8">
+                  <input hidden name="website" autoComplete="off" tabIndex={-1} />
                   <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
                     <span className="mono text-[9px] font-medium uppercase tracking-[0.15em] text-zinc-400">
                         Contact form
@@ -389,7 +394,7 @@ export const ContactSection: React.FC = () => {
                       <input
                         type="text"
                         id="contact-name"
-                        name="name"
+                        name="name" maxLength={100} required
                         value={formData.name}
                         onChange={handleInputChange}
                         onBlur={() => handleBlur('name')}
@@ -424,7 +429,7 @@ export const ContactSection: React.FC = () => {
                       <input
                         type="email"
                         id="contact-email"
-                        name="email"
+                        name="email" maxLength={254} required
                         value={formData.email}
                         onChange={handleInputChange}
                         onBlur={() => handleBlur('email')}
@@ -460,7 +465,7 @@ export const ContactSection: React.FC = () => {
                     <textarea
                       rows={4}
                       id="contact-message"
-                      name="message"
+                      name="message" maxLength={5000} required
                       value={formData.message}
                       onChange={handleInputChange}
                       onBlur={() => handleBlur('message')}
@@ -489,7 +494,7 @@ export const ContactSection: React.FC = () => {
                     >
                       <AlertCircle size={16} className="mt-0.5 shrink-0 text-zinc-400" />
                       <p>
-                        We couldn’t send your message right now. Please try again later or email me
+                        {sendError}{' '}
                         directly at{' '}
                         <a
                           href="mailto:sabirsheik12787@gmail.com"

@@ -5,24 +5,20 @@ import { PROJECTS } from '../../../data';
 import { SEO } from '../Common/SEO';
 import { MonogramLogo } from '../Common/MonogramLogo';
 
-const projectRoutes = {
-  'enterprise-e-commerce-hub': 'proj1',
-  'ai-world-tech-platform': 'proj2',
-} as const;
-
 export const ProjectPage: React.FC = () => {
   const { slug } = useParams();
-  const projectId = slug ? projectRoutes[slug as keyof typeof projectRoutes] : undefined;
-  const project = PROJECTS.find((item) => item.id === projectId);
+  const project = PROJECTS.find((item) => item.slug === slug);
+
+  React.useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    document.getElementById('project-title')?.focus({ preventScroll: true });
+  }, [slug]);
 
   if (!project) return <Navigate to="/404" replace />;
 
-  const isEcommerce = project.id === 'proj1';
+  const { description } = project;
   const canonical = `https://sabiralidev.com/projects/${slug}`;
   const title = `${project.title} | Sabir Ali Project`;
-  const description = isEcommerce
-    ? 'A MERN e-commerce application with Redux Toolkit, Stripe, real-time inventory synchronization and resilient checkout workflows.'
-    : 'A MERN investment platform with ROI tracking, referral rewards, wallet management and authenticated transaction workflows.';
 
   return (
     <main className="min-h-screen bg-[#050505] text-white">
@@ -91,7 +87,7 @@ export const ProjectPage: React.FC = () => {
         <p className="mono mb-4 text-[10px] uppercase tracking-[0.18em] text-[#d71920]">
           Project case study
         </p>
-        <h1 className="max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.055em] sm:text-5xl lg:text-6xl">
+        <h1 id="project-title" tabIndex={-1} className="max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.055em] sm:text-5xl lg:text-6xl">
           {project.title}
         </h1>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-zinc-300 sm:text-lg">
@@ -99,10 +95,10 @@ export const ProjectPage: React.FC = () => {
         </p>
 
         <img
-          src={isEcommerce ? '/ecom.webp' : '/AIworldTech.webp'}
+          src={project.image}
           alt={`${project.title} application interface`}
-          width={isEcommerce ? 1500 : 1892}
-          height={isEcommerce ? 733 : 867}
+          width={project.width}
+          height={project.height}
           loading="eager"
           decoding="async"
           className="mt-10 aspect-[16/10] w-full border border-white/10 bg-[#101010] object-contain"

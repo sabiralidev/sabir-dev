@@ -59,7 +59,7 @@ This personal portfolio presents my engineering profile, skills, approach, exper
 2. **Set up the application.** Vite builds and serves the React application. `src/main.tsx` mounts it, while `src/App.tsx` brings together the shared navigation and page sections. Portfolio content and its TypeScript types are kept in `data.ts` and `types.ts`.
 3. **Created the page sections.** Each section is a focused React component, with reusable interface elements and navigation grouped in `src/components/Common/`.
 4. **Styled the site for different screens.** Tailwind CSS utilities and global styles define the typography, spacing, colors, and responsive layouts, adapting the page for phones, tablets, and desktop screens.
-5. **Added motion and interaction.** GSAP and ScrollTrigger animate content as visitors scroll, and Lenis provides smooth scrolling. A lazy-loaded Three.js scene and Canvas background add visual depth. The contact form validates fields in the browser and sends messages through a Vercel API function using Nodemailer. Gmail SMTP credentials stay on the server. Reduced-motion preferences are respected.
+5. **Added motion and interaction.** GSAP and ScrollTrigger animate content as visitors scroll, and Lenis provides smooth scrolling. The homepage loads its canvas background during idle time when motion is enabled. The contact form validates fields in the browser and sends messages through a Vercel API function using Nodemailer. Gmail SMTP credentials stay on the server. Reduced-motion preferences are respected.
 6. **Built and deployed the site.** Run `npm run build` to type-check the project and create the frontend in `dist/`. Deploy to Vercel with the environment variables below configured in the project settings; the `/api/contact` serverless function handles contact-form submissions.
 
 ### Contact form email setup
@@ -98,3 +98,13 @@ Use a Google App Password for `SMTP_PASS` with 2-Step Verification enabled. Do n
         ├── ContactSection/
         └── Footer/
 ```
+
+## Portfolio verification
+
+Use Node.js 24, install with `npm ci`, and run `npm run check`. This runs ESLint, mocked contact tests, the TypeScript and Vite production build, and generated route checks. No SMTP credentials are needed. Use `projects.json` for project details, slugs, and image dimensions. The build generates the sitemap, page metadata, static fallback content and 404 page in `dist`. Keep the host’s real 404 response for missing paths.
+
+For a browser smoke test, open both project URLs directly, follow the Projects link back, and open `/#contact` with reduced motion enabled. Confirm keyboard access without waiting for an intro, no canvas request under reduced motion, and no homepage animation bundles on direct project loads. Test form feedback with a mocked endpoint to avoid sending mail.
+
+### Contact protection
+
+The endpoint accepts JSON up to 16 KiB, discards filled website traps and permits three validated delivery attempts per IP per ten minutes. A 429 includes Retry-After in seconds. The server uses the Vercel forwarding header on Vercel and the socket address elsewhere. Shared networks can share a quota. Up to 4,096 active addresses are held in memory per instance, with new addresses throttled at capacity. Cold starts clear counters and separate instances have separate quotas. For a site-wide limit, configure a shared store or an edge rate rule for POST /api/contact. No external service or secret was added.

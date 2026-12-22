@@ -1,3 +1,4 @@
+import projects from "./projects.json";
 import type {
   Experience,
   Project,
@@ -56,42 +57,7 @@ export const EXPERIENCES: Experience[] = [
   },
 ];
 
-export const PROJECTS: Project[] = [
-  {
-    id: "proj1",
-    title: "Enterprise E-Commerce Hub",
-    problem:
-      "Retailers faced significant latency and lack of real-time inventory synchronization during high-traffic shopping periods.",
-    solution:
-      "Engineered a real-time commerce engine utilizing Redux Toolkit for atomic state management.",
-    architecture:
-      "Full-stack MERN and Stripe for global transaction processing.",
-    stack: ["React", "Redux Toolkit", "Node.js", "MongoDB", "Express.js", "Stripe"],
-    challenges:
-      "Solving race conditions in stock updates and implementing secure, resilient checkout pipelines.",
-    links: {
-      github: "https://github.com/sabiralidev/ECom",
-      live: "https://e-com-sabir-dev.vercel.app",
-    },
-  },
-  {
-    id: "proj2",
-    title: "AI World Tech Platform",
-    problem:
-      "Users lacked a secure and transparent system to manage ROI-based investments, referral earnings, and wallet balances within a single unified platform.",
-    solution:
-      "Built a full-featured investment application enabling users to invest funds, earn daily ROI, track MLM referral rewards, and manage balances through an internal wallet system with admin-controlled approvals.",
-    architecture:
-      "Complete MERN stack architecture with role-based access control, RESTful APIs, secure transaction flows, and optimized frontend state management for real-time updates.",
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Cron Jobs"],
-    challenges:
-      "Implementing accurate ROI calculations, secure wallet transactions, MLM referral logic, and maintaining data consistency while preventing duplicate payouts and unauthorized actions.",
-    links: {
-      github: "https://github.com/sabiralidev/Crypto-Roi",
-      live: "https://crypto-roi-client.vercel.app",
-    },
-  },
-];
+export const PROJECTS: Project[] = projects;
 
 export const SKILLS: SkillCategory[] = [
   {
