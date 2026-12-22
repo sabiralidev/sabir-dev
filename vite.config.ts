@@ -60,15 +60,4 @@ function contactApiPlugin(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), contactApiPlugin()],
-  build: {
-    chunkSizeWarningLimit: 900,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          gsap: ['gsap'],
-          lenis: ['lenis'],
-        },
-      },
-    },
-  },
 });
