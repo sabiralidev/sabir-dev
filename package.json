@@ -13,12 +13,10 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
-    "@fontsource-variable/newsreader": "^5.3.1",
     "lucide-react": "^0.562.0",
     "nodemailer": "^10.6.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-router-dom": "^7.12.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

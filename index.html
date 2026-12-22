@@ -3,24 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#03060d" />
+    <meta name="theme-color" content="#080d0e" />
     <meta name="author" content="Sabir Ali" />
     <meta
       name="google-site-verification"
       content="yNZuE0nLFCSiYJOdClvdXz-y5ITwWYfB_BmtFiJKQtU"
     />
+    <link rel="stylesheet" href="/src/index.css" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <noscript
       ><style>
-        .art,
-        .controls button,
         .choices,
         .toggle,
         .actions button,
         .form-area {
           display: none !important;
+        }
+        .comparison[hidden] {
+          display: block;
         }
         .site-header.container {
           position: relative;
@@ -41,6 +43,6 @@
       </style></noscript
     >
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

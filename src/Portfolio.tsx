@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -9,8 +8,43 @@ import {
   Download,
 } from 'lucide-react';
 import { PROJECTS, services, tools, articles } from '../data';
+import type { Project } from '../types';
 import { PROFILE } from './config/profile';
-import { Sculpture } from './Sculpture';
+
+export function ProjectImage({
+  project,
+  detail = false,
+  lazy = false,
+}: {
+  project: Project;
+  detail?: boolean;
+  lazy?: boolean;
+}) {
+  const { image, width, height, title, id } = project;
+  const srcSet = import.meta.env.PROD
+    ? [
+        '/thumbs/' + id + '-480.webp 480w',
+        '/thumbs/' + id + '-800.webp 800w',
+        image + ' ' + width + 'w',
+      ].join(', ')
+    : undefined;
+  return (
+    <img
+      src={image}
+      width={width}
+      height={height}
+      srcSet={srcSet}
+      sizes={
+        detail
+          ? '(max-width: 740px) 73vw, min(70vw, 1082px)'
+          : '(max-width: 740px) 77vw, min(37vw, 558px)'
+      }
+      alt={title + ' homepage'}
+      decoding="async"
+      loading={lazy ? 'lazy' : 'eager'}
+    />
+  );
+}
 
 export function Projects({ home = false }: { home?: boolean }) {
   return (
@@ -18,22 +52,16 @@ export function Projects({ home = false }: { home?: boolean }) {
       <div className="row">
         <h2>{home ? 'Selected work' : 'Case studies'}</h2>
         {home && (
-          <Link className="under" to="/work">
+          <a className="under" href="/work">
             All projects <ArrowRight />
-          </Link>
+          </a>
         )}
       </div>
       <div className="projects">
         {PROJECTS.map((p) => (
-          <Link key={p.id} to={'/projects/' + p.slug} className="project">
+          <a key={p.id} href={'/projects/' + p.slug} className="project">
             <div className={'cover ' + p.id}>
-              <img
-                src={p.image}
-                width={p.width}
-                height={p.height}
-                alt={p.title + ' homepage'}
-                loading={home ? 'lazy' : 'eager'}
-              />
+              <ProjectImage project={p} lazy={home} />
             </div>
             <div className="row">
               <h3>{p.title}</h3>
@@ -42,7 +70,7 @@ export function Projects({ home = false }: { home?: boolean }) {
             <p>
               {p.category} · {p.stack.slice(0, 2).join(' · ')}
             </p>
-          </Link>
+          </a>
         ))}
       </div>
     </section>
@@ -95,40 +123,53 @@ export function Writing() {
   );
 }
 
-export function Stack({ home = false }: { home?: boolean }) {
+export function Stack() {
   return (
-    <section className="block split stack">
-      <div>
-        <h2>{home ? 'What I build' : 'My toolkit'}</h2>
-        {(home ? services : tools).map(([label, list]) => (
-          <div className="tool" key={label}>
-            <h3>{label}</h3>
-            <p>{list}</p>
-          </div>
-        ))}
-      </div>
-      <Sculpture />
+    <section className="block">
+      <h2>My toolkit</h2>
+      {tools.map(([label, list]) => (
+        <div className="detail" key={label}>
+          <h3>{label}</h3>
+          <ul className="tags">
+            {list.split(', ').map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }
 
 export function Bio({ home = false }: { home?: boolean }) {
-  const Title = home ? 'h2' : 'h1';
   return (
     <section className={home ? 'block split bio' : 'mast split bio'}>
-      <img
-        className={home ? 'hero-portrait' : 'portrait'}
-        src="/Sabir.webp"
-        width={992}
-        height={1030}
-        alt="Sabir Ali"
-        fetchPriority="high"
-      />
+      {home ? (
+        <div>
+          <div className="eyebrow">About me</div>
+          <h2>
+            Behind the code<span>.</span>
+          </h2>
+        </div>
+      ) : (
+        <img
+          className="portrait"
+          src="/Sabir.webp"
+          width={992}
+          height={1030}
+          alt="Sabir Ali"
+          fetchPriority="high"
+        />
+      )}
       <div>
-        <div className="eyebrow">About me</div>
-        <Title>
-          I'm Sabir<span>.</span>
-        </Title>
+        {!home && (
+          <>
+            <div className="eyebrow">About me</div>
+            <h1>
+              I'm Sabir<span>.</span>
+            </h1>
+          </>
+        )}
         <p className="lead">
           I’m a full-stack engineer based in Chakwal, Pakistan, and a co-founder
           of <a href="https://github.com/BrandUpCrew">BrandUpCrew</a>.
@@ -139,10 +180,10 @@ export function Bio({ home = false }: { home?: boolean }) {
           they tell what happened? What if the connection drops?
         </p>
         <div className="actions">
-          <Link className="under" to={home ? '/about' : '/experience'}>
+          <a className="under" href={home ? '/about' : '/experience'}>
             {home ? 'More about me' : 'My experience'}
             <ArrowRight />
-          </Link>
+          </a>
         </div>
       </div>
     </section>
