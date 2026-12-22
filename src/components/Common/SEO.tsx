@@ -79,6 +79,7 @@ export const SEO: React.FC<SEOProps> = ({
       data.push({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
         itemListElement: breadcrumbs.map((breadcrumb, index) => ({
           '@type': 'ListItem',
           position: index + 1,
@@ -100,7 +101,7 @@ export const SEO: React.FC<SEOProps> = ({
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(data.length === 1 ? data[0] : data);
-  }, [breadcrumbs, jsonLd]);
+  }, [breadcrumbs, canonical, jsonLd]);
 
   return null;
 };

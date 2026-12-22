@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -7,23 +7,26 @@ const publicDir = path.resolve('public');
 const baseHtmlPath = path.join(dist, 'index.html');
 const baseHtml = await readFile(baseHtmlPath, 'utf8');
 
-const pages = [
-  {
-    slug: 'enterprise-e-commerce-hub',
-    title: 'Enterprise E-Commerce Hub | Sabir Ali Project',
-    description: 'MERN e-commerce case study covering Redux Toolkit, Stripe, real-time inventory synchronization and resilient checkout workflows.',
-  },
-  {
-    slug: 'ai-world-tech-platform',
-    title: 'AI World Tech Platform | Sabir Ali Project',
-    description: 'MERN investment platform case study covering ROI tracking, referral rewards, wallet management and authenticated transactions.',
-  },
-];
+const projects = JSON.parse(await readFile('projects.json', 'utf8'));
+const pages = projects.map(project => ({
+  ...project,
+  title: `${project.title} | Sabir Ali Project`,
+  name: project.title,
+}));
+const routes = ['/', ...pages.map(page => `/projects/${page.slug}`)];
+await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map(route => `  <url><loc>https://sabiralidev.com${route}</loc></url>`).join('\n')}
+</urlset>
+`);
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function replaceMetadata(html, { title, description, canonical, noindex = false, type = 'website', jsonLd, shell }) {
   let result = html;
+  if (canonical !== 'https://sabiralidev.com/') {
+    result = result.replace(/<link[^>]+href="\/Sabir\.webp"[^>]*>/i, '');
+  }
   result = result.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
 
   const replacements = [
@@ -93,6 +96,7 @@ const personSchema = {
   sameAs: [
     'https://github.com/sabiralidev',
     'https://www.linkedin.com/in/sabiralidev/',
+    'https://substack.com/@sabiralidev',
     'https://dev.to/sabiralidev',
   ],
 };
@@ -101,17 +105,10 @@ const homepageShell = `
 <main>
   <h1>Sabir Ali — Full-Stack Engineer</h1>
   <p>Sabir Ali is a Full-Stack Engineer building scalable web applications, modern MERN systems and AI-integrated solutions.</p>
-  <nav aria-label="Portfolio sections">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#approach">Approach</a>
-    <a href="#projects">Projects</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact">Contact</a>
-  </nav>
   <h2 id="projects">Selected projects</h2>
-  <a href="/projects/enterprise-e-commerce-hub">Enterprise E-Commerce Hub</a>
-  <a href="/projects/ai-world-tech-platform">AI World Tech Platform</a>
+  ${pages.map(page => `<a href="/projects/${page.slug}">${page.name}</a>`).join('\n  ')}
+  <h2 id="contact">Contact</h2>
+  <a href="mailto:sabirsheik12787@gmail.com">Email Sabir Ali</a>
 </main>`;
 
 const homepageJsonLd = [
@@ -153,7 +150,7 @@ for (const page of pages) {
   const shell = `
 <main>
   <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/#projects">Projects</a></nav>
-  <h1>${page.title.replace(' | Sabir Ali Project', '')}</h1>
+  <h1>${page.name}</h1>
   <p>${page.description}</p>
   <a href="/#projects">View all projects</a>
   <a href="/">Sabir Ali portfolio</a>
@@ -163,7 +160,7 @@ for (const page of pages) {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
       '@id': `${canonical}#project`,
-      name: page.title.replace(' | Sabir Ali Project', ''),
+      name: page.name,
       description: page.description,
       url: canonical,
       author: { '@id': 'https://sabiralidev.com/#person' },
@@ -176,6 +173,7 @@ for (const page of pages) {
       url: canonical,
       name: page.title,
       description: page.description,
+      breadcrumb: { '@id': `${canonical}#breadcrumb` },
       isPartOf: { '@id': 'https://sabiralidev.com/#website' },
     },
     {
@@ -198,7 +196,7 @@ for (const page of pages) {
         {
           '@type': 'ListItem',
           position: 3,
-          name: page.title.replace(' | Sabir Ali Project', ''),
+          name: page.name,
           item: canonical,
         },
       ],
@@ -255,7 +253,6 @@ await sharp(Buffer.from(cardSvg))
   .composite([{ input: portrait, left: 690, top: 55 }])
   .png()
   .toFile(path.join(dist, 'og-image.png'));
-await copyFile(path.join(dist, 'og-image.png'), path.join(publicDir, 'og-image.png'));
 
 const responsiveImages = [
   ['Sabir.png', 'Sabir.webp'],
@@ -266,6 +263,5 @@ for (const [sourceName, outputName] of responsiveImages) {
   const sourcePath = path.join(publicDir, sourceName);
   const source = await readFile(sourcePath);
   const webp = await sharp(source).webp({ quality: 82 }).toBuffer();
-  await writeFile(path.join(publicDir, outputName), webp);
   await writeFile(path.join(dist, outputName), webp);
 }

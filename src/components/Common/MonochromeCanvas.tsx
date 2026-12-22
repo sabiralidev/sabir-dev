@@ -14,7 +14,6 @@ export const MonochromeCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let isVisible = true;
     let animationFrameId: number;
 
     let width = (canvas.width = window.innerWidth);
@@ -68,7 +67,8 @@ export const MonochromeCanvas: React.FC = () => {
     window.addEventListener('resize', handleResize);
 
     const handleVisibilityChange = () => {
-      isVisible = document.visibilityState === 'visible';
+      cancelAnimationFrame(animationFrameId);
+      if (!document.hidden) animationFrameId = requestAnimationFrame(render);
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
@@ -77,7 +77,6 @@ export const MonochromeCanvas: React.FC = () => {
     const render = () => {
       animationFrameId = requestAnimationFrame(render);
 
-      if (!isVisible) return;
 
       frame++;
       currentScrollY += (targetScrollY - currentScrollY) * 0.05;
@@ -112,7 +111,7 @@ export const MonochromeCanvas: React.FC = () => {
       }
     };
 
-    render();
+    if (!document.hidden) render();
 
     return () => {
       window.removeEventListener('scroll', handleScroll);

@@ -15,11 +15,6 @@ export const ProjectsSection: React.FC = () => {
   const headingRef = useRef<HTMLDivElement>(null);
   const projectListRef = useRef<HTMLDivElement>(null);
 
-  const projectImages = [
-    '/ecom.webp',
-    '/AIworldTech.webp',
-  ];
-
   useEffect(() => {
     if (prefersReducedMotion) return;
 
@@ -124,15 +119,13 @@ export const ProjectsSection: React.FC = () => {
                   <div className="project-preview relative aspect-[16/10] overflow-hidden border border-white/10 bg-[#101010] transition-colors duration-500 group-hover:border-white/25">
                     <div className="project-image-depth absolute inset-0">
                       <img
-                        src={projectImages[idx] || projectImages[0]}
-                        alt={idx === 0
-                          ? 'Enterprise E-Commerce Hub MERN application interface'
-                          : 'AI World Tech Platform investment dashboard interface'}
+                        src={project.image}
+                        alt={`${project.title} application interface`}
                         className="h-full w-full object-contain"
                         loading="lazy"
                         decoding="async"
-                        width={idx === 0 ? 1500 : 1892}
-                        height={idx === 0 ? 733 : 867}
+                        width={project.width}
+                        height={project.height}
                       />
                     </div>
 
@@ -178,7 +171,7 @@ export const ProjectsSection: React.FC = () => {
                     {project.title}
                   </h3>
                   <Link
-                    to={`/projects/${project.id === 'proj1' ? 'enterprise-e-commerce-hub' : 'ai-world-tech-platform'}`}
+                    to={`/projects/${project.slug}`}
                     className="inline-flex items-center gap-2 border-b border-white/20 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300 transition-colors hover:border-white hover:text-white"
                   >
                     Read project case study

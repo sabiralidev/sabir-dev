@@ -202,3 +202,12 @@
     transform: none !important;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-intro {
+    animation: brand-entrance 320ms ease-out;
+  }
+  @keyframes brand-entrance {
+    from { opacity: 0.6; transform: translateY(-4px); }
+  }
+}

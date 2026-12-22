@@ -73,7 +73,7 @@ export const Navbar: React.FC = () => {
           aria-label="Sabir Ali home"
           className="group flex items-center transition-opacity hover:opacity-80"
         >
-          <MonogramLogo size={40} className="shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <MonogramLogo size={40} className="brand-intro shrink-0 transition-transform duration-300 group-hover:scale-105" />
         </a>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex xl:gap-9">

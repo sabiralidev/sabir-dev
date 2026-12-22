@@ -8,6 +8,11 @@ export interface Experience {
 }
 
 export interface Project {
+  slug: string;
+  image: string;
+  width: number;
+  height: number;
+  description: string;
   id: string;
   title: string;
   problem: string;
