@@ -13,9 +13,14 @@ function sample(t: number) {
   };
 }
 const curve = Array.from({ length: 246 }, (_, i) => sample((tau * i) / 246));
-function paint(ctx: CanvasRenderingContext2D, size: number, angle: number) {
+function paint(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  angle: number,
+  tilt: number,
+) {
   const a = angle + 0.32,
-    b = 0.33 + 0.22 * sin(angle * 1.5);
+    b = 0.33 + tilt + 0.22 * sin(angle * 1.5);
   const c = cos(a),
     s = sin(a),
     u = cos(b),
@@ -54,44 +59,68 @@ function paint(ctx: CanvasRenderingContext2D, size: number, angle: number) {
     const light = 0.64 + (0.26 * z) / 2 - (0.1 * y) / 3;
     const glint = sin(theta + 0.75);
     const face = ctx.createLinearGradient(0, -0.84, 0, 0.84);
-    face.addColorStop(0, '#ffa064');
-    face.addColorStop(0.13, '#c34314');
-    face.addColorStop(0.42 + 0.26 * glint, '#461506');
-    face.addColorStop(0.78 + 0.14 * glint, '#ed6328');
-    face.addColorStop(1, '#400f04');
+    face.addColorStop(0, '#93dfff');
+    face.addColorStop(0.13, '#2274fd');
+    face.addColorStop(0.42 + 0.26 * glint, '#061343');
+    face.addColorStop(0.78 + 0.14 * glint, '#4286ff');
+    face.addColorStop(1, '#021034');
     ctx.beginPath();
     ctx.arc(0, 0, 0.85, 0, tau);
     ctx.fillStyle = face;
     ctx.fill();
-    ctx.fillStyle = `rgba(17,9,7,${1 - light})`;
+    ctx.fillStyle = `rgba(4,12,32,${1 - light})`;
     ctx.fill();
     const rim = ctx.createLinearGradient(0, -0.85, 0, 0.85);
-    rim.addColorStop(0, '#ff6027');
-    rim.addColorStop(0.45 + 0.38 * glint, '#ffeac7');
-    rim.addColorStop(0.68 + 0.29 * glint, '#ff8d40');
-    rim.addColorStop(1, '#a5330f');
+    rim.addColorStop(0, '#3e82ef');
+    rim.addColorStop(0.45 + 0.38 * glint, '#deffff');
+    rim.addColorStop(0.68 + 0.29 * glint, '#69cfff');
+    rim.addColorStop(1, '#2652bf');
     ctx.strokeStyle = rim;
     ctx.lineWidth = 0.021;
     ctx.stroke();
   }
 }
 
-export function mount(canvas: HTMLCanvasElement, angle: { current: number }) {
+export function mount(
+  canvas: HTMLCanvasElement,
+  rotation: { angle: number; phase: number },
+  still: boolean,
+) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   let frame = 0,
     visible = true,
     drag: number | null = null;
   function draw() {
-    paint(ctx!, canvas.width, angle.current);
+    // Measure the unrotated stage so the CSS spin cannot feed back into tilt.
+    const bounds = canvas.parentElement!.getBoundingClientRect();
+    if (!still)
+      rotation.phase =
+        (innerHeight / 2 - (bounds.top + bounds.height / 2)) /
+        (innerHeight + bounds.height);
+    paint(
+      ctx!,
+      canvas.width,
+      rotation.angle + rotation.phase * 1.6,
+      rotation.phase * 2.2,
+    );
+  }
+  function schedule() {
+    if (!frame)
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        draw();
+      });
   }
   function resize() {
     const size = Math.min(
       1100,
       Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 1.75)),
     );
-    if (size && (canvas.width !== size || canvas.height !== size)) {
-      canvas.width = canvas.height = size;
+    if (size) {
+      if (canvas.width !== size || canvas.height !== size) {
+        canvas.width = canvas.height = size;
+      }
       draw();
     }
   }
@@ -100,11 +129,17 @@ export function mount(canvas: HTMLCanvasElement, angle: { current: number }) {
   function sync() {
     canvas.classList.toggle(
       'spinning',
-      visible && !document.hidden && drag === null,
+      !still && visible && !document.hidden && drag === null,
     );
   }
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (visible && !still) {
+      window.addEventListener('scroll', schedule, { passive: true });
+      schedule();
+    } else {
+      window.removeEventListener('scroll', schedule);
+    }
     sync();
   });
   const layout = new ResizeObserver(resize);
@@ -112,7 +147,7 @@ export function mount(canvas: HTMLCanvasElement, angle: { current: number }) {
   canvas.onkeydown = (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    angle.current += event.key === 'ArrowRight' ? 0.22 : -0.22;
+    rotation.angle += event.key === 'ArrowRight' ? 0.22 : -0.22;
     draw();
   };
   canvas.onpointerdown = (e) => {
@@ -123,10 +158,9 @@ export function mount(canvas: HTMLCanvasElement, angle: { current: number }) {
   };
   canvas.onpointermove = (e) => {
     if (drag === null || !e.isPrimary) return;
-    angle.current += (e.clientX - drag) * 0.009;
+    rotation.angle += (e.clientX - drag) * 0.009;
     drag = e.clientX;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(draw);
+    schedule();
   };
   canvas.onlostpointercapture = () => {
     drag = null;
@@ -140,6 +174,7 @@ export function mount(canvas: HTMLCanvasElement, angle: { current: number }) {
   return () => {
     cancelAnimationFrame(frame);
     observer.disconnect();
+    window.removeEventListener('scroll', schedule);
     layout.disconnect();
     canvas.onkeydown = null;
     document.removeEventListener('visibilitychange', sync);

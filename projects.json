@@ -17,14 +17,15 @@
     "challenges": "The tricky part was keeping the cart and inventory in sync when an item changed during checkout.",
     "links": {
       "github": "https://github.com/sabiralidev/ECom",
-      "live": "https://e-com-sabir-dev.vercel.app"
+      "live": "https://e-com-liart-beta.vercel.app"
     },
     "slug": "enterprise-e-commerce-hub",
     "image": "/ecom.webp",
     "width": 1500,
     "height": 733,
-    "description": "A clothing storefront with a shared cart, product images and Stripe checkout.",
-    "category": "Fashion commerce"
+    "description": "Explore Sabir Ali’s MERN fashion storefront, from product photography and a Redux Toolkit cart to inventory changes and Stripe checkout.",
+    "category": "Fashion commerce",
+    "summary": "A clothing storefront with a shared cart, product images and Stripe checkout."
   },
   {
     "id": "proj2",
@@ -49,7 +50,8 @@
     "image": "/AIworldTech.webp",
     "width": 1892,
     "height": 867,
-    "description": "A shared workspace for investment plans, referral rewards and wallet transfers.",
-    "category": "Financial software"
+    "description": "See how Sabir Ali built member and admin dashboards for wallet transfers, referral rewards and scheduled payouts with React, Express and MongoDB.",
+    "category": "Financial software",
+    "summary": "A shared workspace for investment plans, referral rewards and wallet transfers."
   }
 ]

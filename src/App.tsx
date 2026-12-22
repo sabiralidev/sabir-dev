@@ -7,16 +7,24 @@ import {
   Menu,
   X,
   Github,
-  Linkedin,
-  MapPin,
+  ArrowUp,
   Printer,
 } from 'lucide-react';
-import { PROJECTS, roles, tools, repositories } from '../data';
+import {
+  PROJECTS,
+  roles,
+  repositories,
+  education,
+  certificates,
+  tools,
+} from '../data';
 import { PROFILE } from './config/profile';
 import { Analytics } from './components/Common/Analytics';
 import { SEO } from './components/Common/SEO';
 import { metadata, sections } from './routes';
-import { Sculpture } from './Sculpture';
+import { Hero } from './Orbit';
+import { Social, Profiles } from './Links';
+import { Projects, Bio, Stack, Services, Writing, Resume } from './Portfolio';
 import { Contact } from './Contact';
 
 function Header({ path }: { path: string }) {
@@ -24,6 +32,7 @@ function Header({ path }: { path: string }) {
   const toggle = useRef<HTMLButtonElement>(null);
   return (
     <header
+      className="site-header container"
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           setOpen(false);
@@ -35,8 +44,7 @@ function Header({ path }: { path: string }) {
       }}
     >
       <Link to="/" className="logo" onClick={() => setOpen(false)}>
-        <img width="36" height="36" src="/favicon.svg" alt="" />
-        Sabir Ali
+        <img width="72" height="40" src="/favicon.svg" alt="Sabir Ali home" />
       </Link>
       <button
         ref={toggle}
@@ -69,121 +77,100 @@ function Header({ path }: { path: string }) {
   );
 }
 
-function Social() {
-  return (
-    <div className="social">
-      <a href={PROFILE.github}>
-        <Github />
-        GitHub
-      </a>
-      <a href={PROFILE.linkedin}>
-        <Linkedin />
-        LinkedIn
-      </a>
-    </div>
-  );
-}
-
-function Projects() {
-  return (
-    <div className="projects">
-      {PROJECTS.map((p) => (
-        <Link key={p.id} to={'/projects/' + p.slug} className="project">
-          <div className={'cover ' + p.id}>
-            <img
-              src={p.image}
-              width={p.width}
-              height={p.height}
-              alt=""
-              loading="lazy"
-            />
-          </div>
-          <div className="row">
-            <h3>{p.title}</h3>
-            <ArrowUpRight />
-          </div>
-          <p>
-            {p.category} · {p.stack.slice(0, 2).join(' · ')}
-          </p>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
 function Home() {
   return (
     <>
-      <div className="hero">
-        <div className="intro">
-          <div className="location">
-            <MapPin /> Chakwal, Pakistan
-          </div>
-          <h1>
-            Sabir <em>Ali</em>
-            <span>.</span>
-          </h1>
-          <h2>
-            Full-stack engineer <em>&amp;</em> product builder
-          </h2>
-          <p className="lead">
-            I build web and mobile products, from the first screen to the API
-            behind it. I’m also a co-founder of{' '}
-            <a href="https://github.com/BrandUpCrew">BrandUpCrew</a>.
-          </p>
-          <div className="actions">
-            <Link className="primary" to="/work">
-              View my work <ArrowRight />
-            </Link>
-            <Link to="/about" className="under">
-              About me <ArrowUpRight />
+      <Hero />
+      <div className="container">
+        <Projects home />
+        <Stack home />
+        <Bio home />
+        <section className="block">
+          <div className="row">
+            <h2>Experience</h2>
+            <Link className="under" to="/experience">
+              Full résumé <ArrowRight />
             </Link>
           </div>
-          <Social />
-        </div>
-        <Sculpture />
+          {roles.map(([date, company, role]) => (
+            <Link className="entry job-row" to="/experience" key={company}>
+              <small>{date}</small>
+              <h3>{company}</h3>
+              <span>{role}</span>
+              <ArrowUpRight />
+            </Link>
+          ))}
+        </section>
+        <Writing />
       </div>
-      <section className="featured">
-        <div className="row">
-          <h2>
-            Selected <em>work</em>
-          </h2>
-          <Link to="/work" className="under">
-            All projects <ArrowRight />
-          </Link>
-        </div>
-        <Projects />
-      </section>
     </>
   );
 }
 
 function Work() {
+  const [selection, setSelection] = useState(0);
+  const current = PROJECTS[selection];
   return (
-    <div className="inner">
-      <p className="eyebrow">Project portfolio</p>
-      <h1>
-        Selected <em>work.</em>
-      </h1>
+    <div className="container inner">
+      <section className="mast">
+        <div className="eyebrow">Project portfolio</div>
+        <h1>
+          My work<span>.</span>
+        </h1>
+        <p className="lead">
+          From a shopper’s first order to a team’s monthly reports, here’s how I
+          build for the people on both sides of a screen.
+        </p>
+      </section>
       <Projects />
-      <section>
+      <section className="block">
+        <h2>Behind the interface</h2>
+        <div className="choices" role="group" aria-label="Choose a project">
+          {PROJECTS.map((p, i) => (
+            <button
+              key={p.slug}
+              aria-pressed={i === selection}
+              onClick={() => setSelection(i)}
+            >
+              {p.title}
+            </button>
+          ))}
+        </div>
+        <div className="split engineering" aria-live="polite">
+          <div>
+            <h3>Application architecture</h3>
+            <p>{current.architecture}</p>
+          </div>
+          <div>
+            <h3>Engineering challenge</h3>
+            <p>{current.challenges}</p>
+          </div>
+        </div>
+        <Link className="under" to={'/projects/' + current.slug}>
+          View case study <ArrowRight />
+        </Link>
+      </section>
+      <section className="block">
         <div className="row">
-          <h2>
-            More on <em>GitHub</em>
-          </h2>
+          <h2>GitHub projects</h2>
           <a className="under" href={PROFILE.github + '?tab=repositories'}>
             Browse all <ArrowUpRight />
           </a>
         </div>
         {repositories.map(([repo, summary, tech]) => (
-          <a key={repo} className="repo" href={PROFILE.github + '/' + repo}>
-            <strong>{repo.replaceAll('-', ' ')}</strong>
-            <span>{summary}</span>
+          <a
+            className="entry repo"
+            key={repo}
+            href={PROFILE.github + '/' + repo}
+          >
+            <h3>{repo.replaceAll('-', ' ')}</h3>
+            <p>{summary}</p>
             <small>{tech}</small>
             <ArrowUpRight />
           </a>
         ))}
       </section>
+      <Services />
     </div>
   );
 }
@@ -192,41 +179,50 @@ function CaseStudy({ index }: { index: number }) {
   const project = PROJECTS[index];
   const next = PROJECTS[(index + 1) % PROJECTS.length];
   return (
-    <article className="inner">
-      <Link to="/work" className="back">
-        <ArrowLeft /> All projects
-      </Link>
-      <h1>{project.title}</h1>
-      <p className="lead">{project.description}</p>
-      <div className="actions">
-        <a className="primary" href={project.links?.github}>
-          <Github /> Source code
-        </a>
-        <a className="under" href={project.links?.live}>
-          Live site <ArrowUpRight />
-        </a>
-      </div>
-      <div className={'cover case ' + project.id}>
-        <img
-          src={project.image}
-          alt={project.title + ' homepage'}
-          width={project.width}
-          height={project.height}
-        />
-      </div>
+    <article className="container inner">
+      <section className="mast">
+        <Link className="back" to="/work">
+          <ArrowLeft /> All projects
+        </Link>
+        <h1>{project.title}</h1>
+        <p className="lead">{project.summary}</p>
+        <div className="actions">
+          <a className="primary" href={project.links?.github}>
+            <Github /> Source code
+          </a>
+          <a className="secondary" href={project.links?.live}>
+            Live site <ArrowUpRight />
+          </a>
+        </div>
+        <div className={'cover case ' + project.id}>
+          <img
+            src={project.image}
+            alt={project.title + ' homepage'}
+            width={project.width}
+            height={project.height}
+          />
+        </div>
+      </section>
       {Object.entries({
         'The problem': project.problem,
         'My approach': project.solution,
         Architecture: project.architecture,
         'Engineering challenge': project.challenges,
-        Technology: project.stack.join(' · '),
-      }).map(([name, value]) => (
-        <div className="detail" key={name}>
-          <h3>{name}</h3>
+      }).map(([title, value]) => (
+        <section className="detail" key={title}>
+          <h2>{title}</h2>
           <p>{value}</p>
-        </div>
+        </section>
       ))}
-      <Link to={'/projects/' + next.slug} className="under">
+      <section className="detail">
+        <h2>Technology</h2>
+        <ul className="tags">
+          {project.stack.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </section>
+      <Link className="under next" to={'/projects/' + next.slug}>
         Next project · {next.title}
         <ArrowRight />
       </Link>
@@ -236,76 +232,71 @@ function CaseStudy({ index }: { index: number }) {
 
 function About() {
   return (
-    <div className="inner">
-      <div className="split">
-        <div>
-          <p className="eyebrow">About me</p>
-          <h1>
-            I’m <em>Sabir.</em>
-          </h1>
-          <p className="lead">
-            I’m a full-stack engineer based in Chakwal, Pakistan, and a
-            co-founder of{' '}
-            <a href="https://github.com/BrandUpCrew">BrandUpCrew</a>.
-          </p>
-          <p>
-            I started out building tools for wallet transfers and referrals.
-            That work still shapes how I design a screen. After someone clicks
-            “Pay”, can they tell what happened? What if the connection drops?
-          </p>
-          <p>
-            These days I work across React interfaces, Node.js APIs and
-            databases. I’ve also built a mobile store with React Native and
-            integrated Gemini into a credit-based web app.
-          </p>
-          <Link className="under" to="/experience">
-            My experience <ArrowRight />
-          </Link>
-        </div>
-        <img
-          className="portrait"
-          src="/Sabir.webp"
-          alt="Portrait of Sabir Ali"
-        />
-      </div>
-      <section>
-        <h2>
-          Tools I <em>use</em>
-        </h2>
-        {tools.map(([label, items]) => (
-          <div className="detail" key={label}>
-            <h3>{label}</h3>
-            <p>{items}</p>
+    <div className="container inner">
+      <Bio />
+      <section className="block">
+        <h2>How I work</h2>
+        <div className="services">
+          <div>
+            <small>01</small>
+            <h3>Map the decisions</h3>
+            <p>
+              For a wallet transfer, the sender wants a receipt. An
+              administrator needs a record they can review. I sketch both paths
+              before building either screen.
+            </p>
           </div>
-        ))}
+          <div>
+            <small>02</small>
+            <h3>Follow the data</h3>
+            <p>
+              I trace each action through the interface, the API and the
+              database. In a store, that means following one size selection all
+              the way to the final order.
+            </p>
+          </div>
+          <div>
+            <small>03</small>
+            <h3>Check the edge cases</h3>
+            <p>
+              What if a payment arrives late or a job runs twice? I look for
+              ways to keep the result clear and give the user a safe next step.
+            </p>
+          </div>
+        </div>
       </section>
-      <div className="actions">
-        <a className="under" href={PROFILE.devto}>
-          DEV Community <ArrowUpRight />
-        </a>
-        <a className="under" href={PROFILE.substack}>
-          Substack <ArrowUpRight />
-        </a>
-      </div>
+      <Stack />
+      <Writing />
+      <Profiles />
     </div>
   );
 }
 
 function Experience() {
   return (
-    <div className="inner">
-      <p className="eyebrow">Career</p>
-      <h1>
-        Experience<em>.</em>
-      </h1>
-      <div className="print-only">
-        Sabir Ali · Full-stack engineer · Co-founder of BrandUpCrew ·{' '}
-        {PROFILE.email} · {PROFILE.linkedin}
-      </div>
-      <button className="under" onClick={() => window.print()}>
-        <Printer /> Print / Save résumé
-      </button>
-      <section className="history">
+    <div className="container inner experience">
+      <section className="mast">
+        <div className="eyebrow">Career</div>
+        <h1>
+          Experience<span>.</span>
+        </h1>
+        <p className="lead">
+          I’ve worked on financial tools, AI features and public-sector
+          reporting systems, both on site and remotely.
+        </p>
+        <div className="print-only">
+          Sabir Ali · Full-stack engineer · Co-founder of BrandUpCrew ·{' '}
+          {PROFILE.email} · {PROFILE.linkedin}
+        </div>
+        <div className="actions">
+          <Resume />
+          <button className="under" onClick={() => window.print()}>
+            <Printer /> Print résumé
+          </button>
+        </div>
+      </section>
+      <section className="block">
+        <h2>Work history</h2>
         {roles.map(([date, company, title, place, summary]) => (
           <div className="detail" key={company}>
             <small>{date}</small>
@@ -319,44 +310,32 @@ function Experience() {
           </div>
         ))}
       </section>
-      <section>
-        <h2>
-          Education <em>&amp;</em> training
-        </h2>
-        {[
-          [
-            '2024',
-            'MERN Stack Development Specialist',
-            'NexusBerry Training & Solutions',
-          ],
-          [
-            '2023',
-            'Full Stack Web Developer Certification',
-            'Ehunar Organization',
-          ],
-          ['2021', 'Computer science coursework', 'The Superior College'],
-          [
-            '2019 – 2021',
-            'Matriculation in Computer Science',
-            'Jinnah Public High School',
-          ],
-        ].map(([year, course, school]) => (
-          <div className="detail" key={school}>
-            <small>{year}</small>
-            <div>
-              <h3>{course}</h3>
-              <p>{school}</p>
-            </div>
+      <section className="block">
+        <h2>Technical skills</h2>
+        {tools.map(([name, value]) => (
+          <div key={name} className="detail">
+            <h3>{name}</h3>
+            <p>{value}</p>
           </div>
         ))}
       </section>
-      <div className="print-only">
-        {tools.map(([name, list]) => (
-          <p key={name}>
-            {name} — {list}
-          </p>
-        ))}
-      </div>
+      {Object.entries({
+        Education: education,
+        Certifications: certificates,
+      }).map(([title, items]) => (
+        <section key={title} className="block">
+          <h2>{title}</h2>
+          {items.map(([year, course, school]) => (
+            <div className="detail" key={school}>
+              <small>{year}</small>
+              <div>
+                <h3>{course}</h3>
+                <p>{school}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
     </div>
   );
 }
@@ -370,10 +349,10 @@ function Page({ path }: { path: string }) {
   const index = PROJECTS.findIndex((p) => path === '/projects/' + p.slug);
   if (index !== -1) return <CaseStudy index={index} />;
   return (
-    <div className="inner">
+    <div className="inner container mast">
       <p className="eyebrow">404</p>
       <h1>
-        Page <em>missing.</em>
+        Page missing<span>.</span>
       </h1>
       <Link className="primary" to="/">
         Back home <ArrowRight />
@@ -401,9 +380,14 @@ export default function App() {
       navigate(legacy[id], { replace: true });
       return;
     }
+    if (id && document.getElementById(id)) {
+      previous.current = path;
+      document.getElementById(id)?.scrollIntoView();
+      return;
+    }
     if (previous.current !== path) {
       previous.current = path;
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       document.querySelector('main')?.focus({ preventScroll: true });
     }
   }, [path, hash, navigate]);
@@ -415,18 +399,26 @@ export default function App() {
         Skip to content
       </a>
       <Header key={path} path={path} />
-      <main id="content" key={'page' + path} tabIndex={-1}>
+      <main
+        id="content"
+        className={path === '/' ? 'home' : 'page'}
+        key={'page' + path}
+        tabIndex={-1}
+      >
         <Page path={path} />
       </main>
-      <footer>
+      <footer className="container">
         {path !== '/contact' && (
           <Link className="invite" to="/contact">
-            Get in <em>touch</em> <ArrowUpRight />
+            Let’s talk <ArrowUpRight />
           </Link>
         )}
         <div className="row">
           <a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
           <Social />
+          <a href="#content" className="under">
+            Back to top <ArrowUp />
+          </a>
         </div>
       </footer>
     </div>

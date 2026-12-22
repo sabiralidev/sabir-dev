@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#121211" />
+    <meta name="theme-color" content="#03060d" />
     <meta name="author" content="Sabir Ali" />
     <meta
       name="google-site-verification"
@@ -14,26 +14,28 @@
   <body>
     <noscript
       ><style>
-        .art {
-          aspect-ratio: 1;
-        }
-        .stage,
-        .caption,
+        .art,
+        .controls button,
+        .choices,
         .toggle,
-        form,
-        button.under {
-          display: none;
+        .actions button,
+        .form-area {
+          display: none !important;
         }
-        header {
+        .site-header.container {
+          position: relative;
           height: auto;
           flex-wrap: wrap;
           padding: 20px 0;
         }
-        nav {
+        #menu {
+          position: static;
+          transform: none;
           display: flex;
           order: 5;
           flex-basis: 100%;
           flex-wrap: wrap;
+          justify-content: center;
           gap: 16px;
         }
       </style></noscript
