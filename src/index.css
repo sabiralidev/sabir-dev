@@ -321,6 +321,19 @@ p,
   background: radial-gradient(closest-side, #893b1e30, transparent);
   isolation: isolate;
 }
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 68%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 6px solid var(--bg);
+  box-shadow: 0 0 0 1px #ffba8e80, 0 12px 34px #14090466;
+  pointer-events: none;
+}
 .art:before {
   content: '';
   position: absolute;
@@ -621,7 +634,7 @@ footer .row {
     grid-template-columns: 1fr;
   }
   .hero {
-    padding: 56px 0 54px;
+    padding: 20px 0 34px;
   }
   .intro h1 {
     font-size: clamp(70px, 19vw, 110px);
@@ -651,11 +664,19 @@ footer .row {
     margin-top: 14px;
   }
   .art {
-    width: min(98%, 420px);
-    margin: 2px auto 0;
+    grid-row: 1;
+    width: clamp(218px, 69vw, 310px);
+    margin: 0 auto 15px;
+  }
+  .hero-portrait {
+    width: 73%;
+    border-width: 4px;
+  }
+  .caption span {
+    display: none;
   }
   .caption {
-    bottom: -7%;
+    bottom: 0;
     right: 0;
   }
   .inner {
