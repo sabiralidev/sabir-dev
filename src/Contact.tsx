@@ -1,48 +1,9 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Profiles } from './Links';
-import { LocalTime } from './Orbit';
-import { Link } from 'react-router-dom';
+import { LocalTime } from './Hero';
 import { PROFILE } from './config/profile';
 
 export function Contact() {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [sent, setSent] = useState(false);
-  async function send(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (busy) return;
-    const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form));
-    setBusy(true);
-    setError('');
-    try {
-      const result = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!result.ok) {
-        const minutes = Math.ceil(
-          Number(result.headers.get('Retry-After') || 600) / 60,
-        );
-        setError(
-          result.status === 429
-            ? `Please try again in ${minutes} min or email me directly.`
-            : result.status === 400
-              ? 'Check your email and enter a message of at least 10 characters.'
-              : 'I couldn’t receive your message. Please try email instead.',
-        );
-        return;
-      }
-      form.reset();
-      setSent(true);
-    } catch {
-      setError('Couldn’t connect. Try again or send an email.');
-    } finally {
-      setBusy(false);
-    }
-  }
   return (
     <div className="container inner">
       <div className="contact split mast">
@@ -62,12 +23,7 @@ export function Contact() {
         </section>
         <section className="form-area">
           <h2>Send a message</h2>
-          <form
-            method="post"
-            action="/api/contact"
-            onSubmit={send}
-            onChange={() => setSent(false)}
-          >
+          <form method="post" action="/api/contact">
             <input hidden name="website" tabIndex={-1} autoComplete="off" />
             <label>
               Your name
@@ -100,17 +56,11 @@ export function Contact() {
                 placeholder="Project details, timeline or a question…"
               />
             </label>
-            <button className="primary" disabled={busy}>
-              {busy ? 'Sending…' : 'Send message'} <ArrowUpRight />
+            <button className="primary">
+              <span>Send message</span> <ArrowUpRight />
             </button>
-            <div role="status">
-              {sent && (
-                <p>
-                  <Check /> Thanks, your message was sent.
-                </p>
-              )}
-            </div>
-            {error && <p role="alert">{error}</p>}
+            <p role="status"></p>
+            <p role="alert"></p>
           </form>
         </section>
       </div>
@@ -159,9 +109,8 @@ export function Contact() {
         <details>
           <summary>Where can I review your code?</summary>
           <p>
-            Visit <Link to="/work">my work</Link> for project walkthroughs and
-            links to the source code, or browse{' '}
-            <a href={PROFILE.github}>GitHub</a>.
+            Visit <a href="/work">my work</a> for project walkthroughs and links
+            to the source code, or browse <a href={PROFILE.github}>GitHub</a>.
           </p>
         </details>
       </section>

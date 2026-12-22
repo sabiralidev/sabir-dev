@@ -1,5 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -19,60 +17,58 @@ import {
   tools,
 } from '../data';
 import { PROFILE } from './config/profile';
-import { Analytics } from './components/Common/Analytics';
-import { SEO } from './components/Common/SEO';
-import { metadata, sections } from './routes';
-import { Hero } from './Orbit';
+import { sections } from './routes';
+import { Hero } from './Hero';
 import { Social, Profiles } from './Links';
-import { Projects, Bio, Stack, Services, Writing, Resume } from './Portfolio';
+import {
+  ProjectImage,
+  Projects,
+  Bio,
+  Stack,
+  Services,
+  Writing,
+  Resume,
+} from './Portfolio';
 import { Contact } from './Contact';
 
 function Header({ path }: { path: string }) {
-  const [open, setOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header
-      className="site-header container"
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
-      }}
-    >
-      <Link to="/" className="logo" onClick={() => setOpen(false)}>
+    <header className="site-header container">
+      <a href="/" className="logo">
         <img width="72" height="40" src="/favicon.svg" alt="Sabir Ali home" />
-      </Link>
+      </a>
       <button
-        ref={toggle}
         className="toggle"
         aria-controls="menu"
-        aria-expanded={open}
-        aria-label={open ? 'Close menu' : 'Open menu'}
-        onClick={() => setOpen(!open)}
+        aria-expanded="false"
+        aria-label="Open menu"
       >
-        {open ? <X /> : <Menu />}
+        <Menu />
+        <X />
       </button>
-      <nav id="menu" className={open ? 'open' : ''} aria-label="Main">
+      <nav id="menu" aria-label="Main">
         {sections.slice(0, -1).map(([href, label]) => (
-          <NavLink
+          <a
             key={href}
-            to={href}
+            href={href}
+            aria-current={path === href ? 'page' : undefined}
             className={
-              path.startsWith('/projects/') && href === '/work' ? 'parent' : ''
+              path.startsWith('/projects/') && href === '/work'
+                ? 'parent'
+                : undefined
             }
-            onClick={() => setOpen(false)}
           >
             {label}
-          </NavLink>
+          </a>
         ))}
       </nav>
-      <Link className="talk" to="/contact" onClick={() => setOpen(false)}>
+      <a
+        className="talk"
+        href="/contact"
+        aria-current={path === '/contact' ? 'page' : undefined}
+      >
         Let’s talk <ArrowUpRight />
-      </Link>
+      </a>
     </header>
   );
 }
@@ -83,22 +79,22 @@ function Home() {
       <Hero />
       <div className="container">
         <Projects home />
-        <Stack home />
+        <Services />
         <Bio home />
         <section className="block">
           <div className="row">
             <h2>Experience</h2>
-            <Link className="under" to="/experience">
+            <a className="under" href="/experience">
               Full résumé <ArrowRight />
-            </Link>
+            </a>
           </div>
           {roles.map(([date, company, role]) => (
-            <Link className="entry job-row" to="/experience" key={company}>
+            <a className="entry job-row" href="/experience" key={company}>
               <small>{date}</small>
               <h3>{company}</h3>
               <span>{role}</span>
               <ArrowUpRight />
-            </Link>
+            </a>
           ))}
         </section>
         <Writing />
@@ -108,8 +104,6 @@ function Home() {
 }
 
 function Work() {
-  const [selection, setSelection] = useState(0);
-  const current = PROJECTS[selection];
   return (
     <div className="container inner">
       <section className="mast">
@@ -127,28 +121,35 @@ function Work() {
         <h2>Behind the interface</h2>
         <div className="choices" role="group" aria-label="Choose a project">
           {PROJECTS.map((p, i) => (
-            <button
-              key={p.slug}
-              aria-pressed={i === selection}
-              onClick={() => setSelection(i)}
-            >
+            <button key={p.slug} aria-pressed={i === 0} aria-controls={p.id}>
               {p.title}
             </button>
           ))}
         </div>
-        <div className="split engineering" aria-live="polite">
-          <div>
-            <h3>Application architecture</h3>
-            <p>{current.architecture}</p>
-          </div>
-          <div>
-            <h3>Engineering challenge</h3>
-            <p>{current.challenges}</p>
-          </div>
+        <div aria-live="polite">
+          {PROJECTS.map((current, i) => (
+            <div
+              key={current.id}
+              id={current.id}
+              className="comparison"
+              hidden={i !== 0}
+            >
+              <div className="split engineering">
+                <div>
+                  <h3>Application architecture</h3>
+                  <p>{current.architecture}</p>
+                </div>
+                <div>
+                  <h3>Engineering challenge</h3>
+                  <p>{current.challenges}</p>
+                </div>
+              </div>
+              <a className="under" href={'/projects/' + current.slug}>
+                View case study <ArrowRight />
+              </a>
+            </div>
+          ))}
         </div>
-        <Link className="under" to={'/projects/' + current.slug}>
-          View case study <ArrowRight />
-        </Link>
       </section>
       <section className="block">
         <div className="row">
@@ -181,9 +182,9 @@ function CaseStudy({ index }: { index: number }) {
   return (
     <article className="container inner">
       <section className="mast">
-        <Link className="back" to="/work">
+        <a className="back" href="/work">
           <ArrowLeft /> All projects
-        </Link>
+        </a>
         <h1>{project.title}</h1>
         <p className="lead">{project.summary}</p>
         <div className="actions">
@@ -195,12 +196,7 @@ function CaseStudy({ index }: { index: number }) {
           </a>
         </div>
         <div className={'cover case ' + project.id}>
-          <img
-            src={project.image}
-            alt={project.title + ' homepage'}
-            width={project.width}
-            height={project.height}
-          />
+          <ProjectImage project={project} detail />
         </div>
       </section>
       {Object.entries({
@@ -222,10 +218,10 @@ function CaseStudy({ index }: { index: number }) {
           ))}
         </ul>
       </section>
-      <Link className="under next" to={'/projects/' + next.slug}>
+      <a className="under next" href={'/projects/' + next.slug}>
         Next project · {next.title}
         <ArrowRight />
-      </Link>
+      </a>
     </article>
   );
 }
@@ -290,7 +286,7 @@ function Experience() {
         </div>
         <div className="actions">
           <Resume />
-          <button className="under" onClick={() => window.print()}>
+          <button className="under" data-print="">
             <Printer /> Print résumé
           </button>
         </div>
@@ -354,64 +350,32 @@ function Page({ path }: { path: string }) {
       <h1>
         Page missing<span>.</span>
       </h1>
-      <Link className="primary" to="/">
+      <a className="primary" href="/">
         Back home <ArrowRight />
-      </Link>
+      </a>
     </div>
   );
 }
 
-const legacy: Record<string, string> = {
-  projects: '/work',
-  about: '/about',
-  skills: '/about',
-  approach: '/about',
-  experience: '/experience',
-  contact: '/contact',
-};
-export default function App() {
-  const { pathname, hash } = useLocation();
-  const path = pathname.replace(/\/+$/, '') || '/';
-  const navigate = useNavigate();
-  const previous = useRef(path);
-  useEffect(() => {
-    const id = hash.slice(1);
-    if (path === '/' && Object.hasOwn(legacy, id)) {
-      navigate(legacy[id], { replace: true });
-      return;
-    }
-    if (id && document.getElementById(id)) {
-      previous.current = path;
-      document.getElementById(id)?.scrollIntoView();
-      return;
-    }
-    if (previous.current !== path) {
-      previous.current = path;
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      document.querySelector('main')?.focus({ preventScroll: true });
-    }
-  }, [path, hash, navigate]);
+export default function App({ path }: { path: string }) {
   return (
     <div className="wrap">
-      <Analytics />
-      <SEO {...metadata(path)} />
       <a href="#content" className="skip">
         Skip to content
       </a>
-      <Header key={path} path={path} />
+      <Header path={path} />
       <main
         id="content"
         className={path === '/' ? 'home' : 'page'}
-        key={'page' + path}
         tabIndex={-1}
       >
         <Page path={path} />
       </main>
       <footer className="container">
         {path !== '/contact' && (
-          <Link className="invite" to="/contact">
+          <a className="invite" href="/contact">
             Let’s talk <ArrowUpRight />
-          </Link>
+          </a>
         )}
         <div className="row">
           <a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>

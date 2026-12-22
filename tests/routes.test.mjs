@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import test from 'node:test';
+import { gzipSync } from 'node:zlib';
 
 const read = (path) => readFile('dist/' + path, 'utf8');
 const projects = JSON.parse(await readFile('projects.json', 'utf8'));
@@ -17,7 +18,9 @@ function verify(html, url) {
 }
 
 test('hero portrait is present before JavaScript and prioritized', async () => {
-  const portrait = home.match(/<img [^>]*class="hero-portrait"[^>]*>/)?.[0];
+  const hero = home.match(/<section class="hero">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(hero);
+  const portrait = hero.match(/<img [^>]*class="hero-portrait"[^>]*>/)?.[0];
   assert.ok(portrait);
   assert.match(portrait, /src="\/Sabir\.webp"/);
   assert.match(portrait, /fetchPriority="high"/i);
@@ -128,4 +131,31 @@ test('CV and public profiles are reachable without a private edit URL', async ()
   assert.doesNotMatch(contact, /users\/edit/);
   assert.match(home, /href="\/Sabir%20Resume.pdf"/);
   await access('dist/Sabir Resume.pdf');
+});
+
+test('static pages use a small shared script and do not load the former animation', async () => {
+  const bundle = home.match(/<script [^>]+src="(\/assets\/[^"]+\.js)"/)[1];
+  assert.ok(
+    gzipSync(await read(bundle.slice(1))).length < 4096,
+    'Keep browser JavaScript below 4 KiB gzipped',
+  );
+  for (const path of [
+    '',
+    ...sections,
+    ...projects.map((p) => '/projects/' + p.slug),
+  ]) {
+    const html = await read((path ? path.slice(1) + '/' : '') + 'index.html');
+    assert.ok(html.includes(bundle));
+    assert.doesNotMatch(html, /<canvas|explorer\.webp|orbit\.webp/);
+  }
+});
+
+test('project previews have responsive sources', async () => {
+  for (const project of projects) {
+    for (const w of [480, 800]) {
+      const src = 'thumbs/' + project.id + '-' + w + '.webp';
+      assert.ok(home.includes('/' + src + ' ' + w + 'w'));
+      await access('dist/' + src);
+    }
+  }
 });

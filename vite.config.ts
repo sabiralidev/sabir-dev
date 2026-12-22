@@ -96,6 +96,31 @@ function portfolioPreview(): Plugin {
   };
 }
 
+// Keep development HTML on the same renderer as the deployment.
+function devPages(): Plugin {
+  return {
+    name: 'portfolio-pages',
+    apply: 'serve',
+    transformIndexHtml: {
+      order: 'post',
+      async handler(html, context) {
+        if (!context.server) return html;
+        const pathname =
+          (context.originalUrl ?? '/').split('?')[0].replace(/\/+$/, '') || '/';
+        const renderer = await context.server.ssrLoadModule('/src/render.tsx');
+        const { head, body } = renderer.render(pathname);
+        return html
+          .replace('</head>', () => head + '</head>')
+          .replace(
+            '<div id="root"></div>',
+            () => '<div id="root">' + body + '</div>',
+          );
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), contactApiPlugin(), portfolioPreview()],
+  build: { modulePreload: false },
+  plugins: [react(), devPages(), contactApiPlugin(), portfolioPreview()],
 });
