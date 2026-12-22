@@ -82,3 +82,50 @@ test('custom error page stays out of search', async () => {
   assert.match(html, /name="robots" content="noindex/);
   assert.doesNotMatch(html, /data-seo-jsonld/);
 });
+
+test('every portfolio page has substantive sections and a distinct social preview', async () => {
+  const titles = new Set(),
+    descriptions = new Set(),
+    images = new Set();
+  for (const route of [
+    '',
+    ...sections,
+    ...projects.map((p) => '/projects/' + p.slug),
+  ]) {
+    const html = route ? await read(route.slice(1) + '/index.html') : home;
+    const count = html.match(/<section\b/g)?.length;
+    assert.ok(count >= 5 && count <= 6, route + ' section count: ' + count);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const description = html.match(/name="description" content="([^"]+)"/)[1];
+    const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+    assert.ok(description.length >= 100 && description.length <= 170);
+    assert.ok(html.includes('name="twitter:image" content="' + image + '"'));
+    assert.ok(html.includes('property="og:title" content="' + title + '"'));
+    assert.ok(
+      html.includes('property="og:description" content="' + description + '"'),
+    );
+    assert.equal(new URL(image).origin, site);
+    await access('dist' + new URL(image).pathname);
+    assert.ok(
+      !titles.has(title) &&
+        !descriptions.has(description) &&
+        !images.has(image),
+    );
+    titles.add(title);
+    descriptions.add(description);
+    images.add(image);
+  }
+});
+
+test('CV and public profiles are reachable without a private edit URL', async () => {
+  const contact = await read('contact/index.html');
+  const schema = JSON.parse(
+    contact.match(/<script [^>]*data-seo-jsonld[^>]*>(.*?)<\/script>/)[1],
+  );
+  const profiles = schema.find((e) => e['@type'] === 'Person').sameAs;
+  assert.equal(new Set(profiles).size, 9);
+  for (const url of profiles) assert.ok(contact.includes('href="' + url + '"'));
+  assert.doesNotMatch(contact, /users\/edit/);
+  assert.match(home, /href="\/Sabir%20Resume.pdf"/);
+  await access('dist/Sabir Resume.pdf');
+});

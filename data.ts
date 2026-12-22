@@ -64,3 +64,40 @@ export const tools = [
   ['Data', 'MongoDB, PostgreSQL, Firebase, Supabase, Neon'],
   ['Integrations', 'Stripe, Google Gemini, Cloudinary, GitHub Actions, Vercel'],
 ];
+
+export const articles = [
+  ['Mindset is everything.', 'mindset-is-everything-4lh8'],
+  [
+    'Overthinking Is a Maze',
+    'overthinking-is-a-maze-not-every-problem-needs-another-solution-4nl1',
+  ],
+];
+
+export const services = [
+  [
+    'Web applications',
+    'Storefronts and dashboards in React and Next.js, with separate views for customers and administrators.',
+  ],
+  [
+    'Mobile products',
+    'React Native apps with account recovery, product selection and order tracking.',
+  ],
+  [
+    'APIs & integrations',
+    'Node.js services that connect databases to Stripe payments, Gemini workflows and scheduled jobs.',
+  ],
+];
+
+export const education = [
+  ['Sep 2021', 'ICS · Computer Science', 'Superior College, Chakwal'],
+  [
+    '2019 – 2021',
+    'Matriculation · Computer Science',
+    'Jinnah Public High School, Chakwal',
+  ],
+];
+
+export const certificates = [
+  ['2024', 'MERN Stack Development', 'NexusBerry Training & Solutions'],
+  ['2023', 'Full Stack Web Development', 'Ehunar'],
+];

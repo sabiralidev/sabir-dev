@@ -11,8 +11,11 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/sabiralidev/',
   substack: 'https://substack.com/@sabiralidev',
   devto: 'https://dev.to/sabiralidev',
-  facebook: 'https://www.facebook.com/sabiralidev',
-  instagram: 'https://www.instagram.com/sabiralidev',
+  facebook: 'https://facebook.com/sabiralidev',
+  instagram: 'https://www.instagram.com/sabiralidev/',
+  upwork: 'https://www.upwork.com/freelancers/~01e51d9f3a8ef5e076',
+  pinterest: 'https://www.pinterest.com/sabiralidev/',
+  stackoverflow: 'https://stackoverflow.com/users/23653089/sabir-ali',
   email: 'sabirsheik12787@gmail.com',
 } as const;
 
@@ -21,4 +24,9 @@ export const VERIFIED_SAME_AS = [
   PROFILE.linkedin,
   PROFILE.substack,
   PROFILE.devto,
+  PROFILE.upwork,
+  PROFILE.stackoverflow,
+  PROFILE.pinterest,
+  PROFILE.instagram,
+  PROFILE.facebook,
 ] as const;

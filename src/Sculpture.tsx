@@ -6,7 +6,7 @@ export function Sculpture() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
-  const angle = useRef(0);
+  const rotation = useRef({ angle: 0, phase: 0 });
   const still = reduced || paused;
   useEffect(() => {
     const surface = canvas.current;
@@ -14,13 +14,13 @@ export function Sculpture() {
     let dispose: (() => void) | undefined;
     let active = true;
     import('./knot').then(({ mount }) => {
-      if (active) dispose = mount(surface, angle);
+      if (active) dispose = mount(surface, rotation.current, still);
     });
     return () => {
       active = false;
       dispose?.();
     };
-  }, []);
+  }, [still]);
   return (
     <div className="art" data-paused={still}>
       <div className="stage">
@@ -28,17 +28,9 @@ export function Sculpture() {
           ref={canvas}
           tabIndex={0}
           role="img"
-          aria-label="Copper trefoil sculpture. Drag or use the left and right arrow keys to rotate."
+          aria-label="Blue titanium trefoil sculpture. Drag or use the left and right arrow keys to rotate."
         />
       </div>
-      <img
-        className="hero-portrait"
-        src="/Sabir.webp"
-        width={992}
-        height={1030}
-        fetchPriority="high"
-        alt="Sabir Ali"
-      />
       <div className="caption">
         <span>
           <MoveHorizontal /> Drag to rotate

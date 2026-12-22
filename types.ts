@@ -5,6 +5,7 @@ export interface Project {
   width: number;
   height: number;
   description: string;
+  summary: string;
   id: string;
   title: string;
   problem: string;
