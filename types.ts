@@ -1,13 +1,5 @@
-
-export interface Experience {
-  id: string;
-  company: string;
-  role: string;
-  period: string;
-  description: string[];
-}
-
 export interface Project {
+  category: string;
   slug: string;
   image: string;
   width: number;
@@ -24,21 +16,4 @@ export interface Project {
     github?: string;
     live?: string;
   };
-}
-
-export interface SkillCategory {
-  title: string;
-  skills: string[];
-}
-
-export interface Education {
-  institution: string;
-  degree: string;
-  period: string;
-}
-
-export interface Certification {
-  name: string;
-  issuer: string;
-  date: string;
 }
