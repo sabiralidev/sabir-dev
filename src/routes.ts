@@ -22,7 +22,7 @@ export const sections = [
   [
     '/experience',
     'Experience',
-    'Review Sabir Ali’s engineering roles at NACTA / NIFTAC, Project Starlit M3 and Evoxty, along with his technical skills, education and downloadable CV.',
+    'Review Sabir Ali’s work at BrandUpCrew, NACTA, Project Starlit and Evoxty, along with his technical skills, education and downloadable CV.',
     'Engineering Experience & CV | Sabir Ali',
   ],
   [
