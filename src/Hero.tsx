@@ -37,19 +37,10 @@ function Portrait() {
           </clipPath>
         </defs>
       </svg>
-      <div className="medallion" aria-hidden="true" />
-      <svg
-        className="traces"
-        viewBox="0 0 600 600"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          stroke="#adf7e4"
-          strokeOpacity=".28"
-          transform="rotate(-32 300 336)"
-          d="M-65 336A365 104 0 0 1 665 336"
-        />
+      <svg className="medallion" viewBox="-300 -300 600 600" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => (
+          <rect key={i} transform={`rotate(${i * 18})`} x="-33" y="-298" width="66" height="596" rx="7" />
+        ))}
       </svg>
       <div className="portrait-window">
         <div className="portrait-frame">
@@ -63,44 +54,18 @@ function Portrait() {
           />
         </div>
       </div>
-      <svg
-        className="traces"
-        viewBox="0 0 600 600"
-        fill="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="glint" x1="0" x2="1" y1="0" y2="0.1">
-            <stop stopColor="#c2ffec" stopOpacity=".55" />
-            <stop offset=".52" stopColor="#c2ffec" stopOpacity=".12" />
-            <stop offset="1" stopColor="#c2ffec" stopOpacity=".7" />
-          </linearGradient>
-          <path
-            id="sparkle"
-            d="M0 -24C2 -5 5 -2 21 0C5 2 2 5 0 24C-2 5 -5 2 -21 0C-5 -2 -2 -5 0 -24Z"
-          />
-        </defs>
-        <path
-          stroke="url(#glint)"
-          transform="rotate(-32 300 336)"
-          d="M665 336A365 104 0 0 1 -65 336"
-        />
-        <use
-          href="#sparkle"
-          fill="#9affdc"
-          transform="translate(53 144) scale(1.25)"
-        />
-        <use
-          href="#sparkle"
-          fill="#f8fffe"
-          transform="translate(89 117) scale(.5)"
-        />
-        <use
-          href="#sparkle"
-          fill="#f8fffe"
-          transform="translate(538 283) scale(.89)"
-        />
-        <circle cx="120" cy="535" r="5" fill="#9affdc" />
+      <svg className="seal" viewBox="-65 -65 130 130" aria-hidden="true">
+        <circle r="63" fill="#171715" stroke="#faf7ee" strokeWidth="3" />
+        <path id="ring" d="M0,-45 a45,45 0 1,1 0,90 a45,45 0 1,1 0,-90" fill="none" />
+        <text fill="white" fontSize="11" fontWeight="700" letterSpacing="1.7">
+          <textPath href="#ring" textLength="281">FULL-STACK • ENGINEER • SABIR ALI • </textPath>
+        </text>
+        <path d="M-15 -11L-28 0L-15 11M15 -11L28 0L15 11M6 -19L-6 19"
+          stroke="#ff682e" strokeWidth="5" fill="none" />
+      </svg>
+      <svg className="sketch" viewBox="0 0 130 90" fill="none" aria-hidden="true">
+        <path d="M5 8 Q13 44 46 43 C82 42 68 4 49 25 S51 92 120 64 M98 53L122 63L104 82"
+          stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
   );
@@ -113,12 +78,11 @@ export function Hero() {
         <div className="intro">
           <div className="eyebrow">Hello, I’m</div>
           <h1>
-            Sabir Ali<span>.</span>
+            Sabir <em>Ali</em><span>.</span>
           </h1>
           <p className="job">Full-Stack Engineer</p>
           <p className="lead">
-            I build web and mobile products, from the first screen to the API
-            behind it.
+            I build web and mobile apps, from the interfaces people use to the APIs that power them.
           </p>
           <div className="actions">
             <a className="primary" href="/work">

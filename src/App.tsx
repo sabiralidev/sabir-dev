@@ -97,7 +97,6 @@ function Home() {
             </a>
           ))}
         </section>
-        <Writing />
       </div>
     </>
   );
@@ -202,7 +201,6 @@ function CaseStudy({ index }: { index: number }) {
       {Object.entries({
         'The problem': project.problem,
         'My approach': project.solution,
-        Architecture: project.architecture,
         'Engineering challenge': project.challenges,
       }).map(([title, value]) => (
         <section className="detail" key={title}>
@@ -211,12 +209,15 @@ function CaseStudy({ index }: { index: number }) {
         </section>
       ))}
       <section className="detail">
-        <h2>Technology</h2>
-        <ul className="tags">
-          {project.stack.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
+        <h2>Architecture</h2>
+        <div>
+          <p>{project.architecture}</p>
+          <ul className="tags">
+            {project.stack.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
       </section>
       <a className="under next" href={'/projects/' + next.slug}>
         Next project · {next.title}

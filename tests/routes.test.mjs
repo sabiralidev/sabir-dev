@@ -97,7 +97,7 @@ test('every portfolio page has substantive sections and a distinct social previe
   ]) {
     const html = route ? await read(route.slice(1) + '/index.html') : home;
     const count = html.match(/<section\b/g)?.length;
-    assert.ok(count >= 5 && count <= 6, route + ' section count: ' + count);
+    assert.ok(count === 5, route + ' section count: ' + count);
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
     const description = html.match(/name="description" content="([^"]+)"/)[1];
     const image = html.match(/property="og:image" content="([^"]+)"/)[1];

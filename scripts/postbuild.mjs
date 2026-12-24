@@ -42,7 +42,7 @@ for (const project of projects) {
   }
 }
 const background = {
-  create: { width: 1200, height: 630, channels: 3, background: '#080d0e' },
+  create: { width: 1200, height: 630, channels: 3, background: '#101012' },
 };
 const portrait = await sharp(path.join(dist, 'Sabir.webp'))
   .resize(430, 460)
@@ -63,10 +63,10 @@ for (const route of pages) {
     }[route];
   const overlay = Buffer.from(`
   <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="sans-serif">
-    <circle cx="890" cy="315" r="300" fill="#123d35"/>
-    <text x="76" y="161" font-size="22" fill="#89f4cd" letter-spacing="4">SABIRALIDEV.COM</text>
-    <text x="66" y="315" font-size="112" font-weight="bold" letter-spacing="-6" fill="#fff">Sabir Ali<tspan fill="#64edbd">.</tspan></text>
-    <text x="76" y="392" font-size="43" font-weight="bold" letter-spacing="-1" fill="#89f4cd">${label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</text>
+    <circle cx="890" cy="315" r="300" fill="#e85a22"/>
+    <text x="76" y="161" font-size="22" fill="#ff915c" letter-spacing="4">SABIRALIDEV.COM</text>
+    <text x="66" y="315" font-size="112" font-weight="bold" letter-spacing="-6" fill="#fff">Sabir Ali<tspan fill="#ff793e">.</tspan></text>
+    <text x="76" y="392" font-size="43" font-weight="bold" letter-spacing="-1" fill="#ff915c">${label.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</text>
   </svg>`);
   const output = path.join(dist, new URL(image).pathname);
   await mkdir(path.dirname(output), { recursive: true });

@@ -167,3 +167,21 @@ if (id && /^G-[A-Z0-9]+$/.test(id)) {
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   document.head.appendChild(script);
 }
+
+// Keep the portrait and its artwork on one plane while the pointer tilts it.
+const stage = document.querySelector<HTMLElement>('.portrait-stage');
+if (stage) {
+  const motion = matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)');
+  stage.addEventListener('pointermove', (event) => {
+    if (!motion.matches) return;
+    const box = stage.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    stage.style.setProperty('--yaw', x * 16 + 'deg');
+    stage.style.setProperty('--pitch', y * -12 + 'deg');
+  });
+  stage.addEventListener('pointerleave', () => {
+    stage.style.removeProperty('--yaw');
+    stage.style.removeProperty('--pitch');
+  });
+}
