@@ -4,13 +4,13 @@ import { PROFILE } from './config/profile';
 export function Social() {
   return (
     <div className="social">
-      <a href={PROFILE.github} aria-label="GitHub">
+      <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <Github />
       </a>
-      <a href={PROFILE.linkedin} aria-label="LinkedIn">
+      <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <Linkedin />
       </a>
-      <a href={PROFILE.upwork} aria-label="Upwork">
+      <a href={PROFILE.upwork} target="_blank" rel="noopener noreferrer" aria-label="Upwork">
         <svg
           viewBox="0 0 24 24"
           fill="currentColor"
@@ -43,7 +43,7 @@ export function Profiles() {
           Instagram: PROFILE.instagram,
           Facebook: PROFILE.facebook,
         }).map(([label, url]) => (
-          <a key={url} href={url}>
+          <a key={url} href={url} target="_blank" rel="noopener noreferrer">
             {label}
             <ArrowUpRight />
           </a>
