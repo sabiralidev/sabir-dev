@@ -57,7 +57,7 @@ export const roles = [
     'Jul 2024 to Sep 2025',
     'Evoxty Marketing Agency',
     'Full-stack web developer',
-    'Chakwal',
+    'Pakistan',
     'I worked on wallet transfers, referral programs and scheduled payouts. I built REST endpoints and the interfaces customers used to follow their transactions.',
   ],
 ];
@@ -96,11 +96,11 @@ export const services = [
 ];
 
 export const education = [
-  ['Sep 2021', 'ICS · Computer Science', 'Superior College, Chakwal'],
+  ['Sep 2021', 'ICS · Computer Science', 'Superior College'],
   [
     '2019 to 2021',
     'Matriculation · Computer Science',
-    'Jinnah Public High School, Chakwal',
+    'Jinnah Public High School',
   ],
 ];
 

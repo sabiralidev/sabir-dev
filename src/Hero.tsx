@@ -4,7 +4,7 @@ import { Social } from './Links';
 export function LocalTime() {
   return (
     <span className="time">
-      <Globe2 /> Chakwal, Pakistan <i />
+      <Globe2 /> Pakistan <i />
       <span data-clock="">PKT</span>
     </span>
   );

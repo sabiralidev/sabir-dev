@@ -102,7 +102,7 @@ export function Contact() {
         <details>
           <summary>Which time zone are you in?</summary>
           <p>
-            I’m in Chakwal, Pakistan (UTC+5). Include your time zone and a few
+            I’m in Pakistan (UTC+5). Include your time zone and a few
             options for a call so we can find a time that works.
           </p>
         </details>

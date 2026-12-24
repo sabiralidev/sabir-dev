@@ -183,7 +183,7 @@ export function Bio({ home = false }: { home?: boolean }) {
           </>
         )}
         <p className="lead">
-          I’m a full-stack engineer based in Chakwal, Pakistan, and a co-founder
+          I’m a full-stack engineer based in Pakistan, and a co-founder
           of <a href="https://brandupcrew.com" target="_blank" rel="noopener noreferrer">BrandUpCrew</a>.
         </p>
         <p>

@@ -5,7 +5,7 @@ export const sections = [
   [
     '/',
     'Home',
-    'Sabir Ali, a full-stack engineer and co-founder of BrandUpCrew based in Chakwal, Pakistan. Explore my web and mobile projects.',
+    'Sabir Ali, a full-stack engineer and co-founder of BrandUpCrew based in Pakistan. Explore my web and mobile projects.',
   ],
   [
     '/work',
@@ -16,7 +16,7 @@ export const sections = [
   [
     '/about',
     'About',
-    'Meet Sabir Ali, a full-stack engineer in Chakwal, Pakistan. Learn how he designs React interfaces, connects APIs and approaches payment workflows.',
+    'Meet Sabir Ali, a full-stack engineer in Pakistan. Learn how he designs React interfaces, connects APIs and approaches payment workflows.',
     'About Sabir Ali | Full-Stack Engineer in Pakistan',
   ],
   [
@@ -65,7 +65,6 @@ export function metadata(path: string) {
     sameAs: [...VERIFIED_SAME_AS],
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Chakwal',
       addressCountry: 'PK',
     },
   };
