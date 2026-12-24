@@ -1486,7 +1486,11 @@ footer .row {
 @media (min-width: 741px) {
   .site-header:has(+ .home) nav a { color: #171715; }
   .site-header:has(+ .home) nav a:hover { color: #b6390a; }
-  .portrait-stage { top: 49%; translate: 0 -50%; }
+  .portrait-stage {
+    top: 49%;
+    right: clamp(0px, 40% - min(62svh, 620px), 8%);
+    translate: 0 -50%;
+  }
 }
 @media (max-width: 740px) {
   .intro h1 { font-size: min(21vw, 12svh, 110px); }
