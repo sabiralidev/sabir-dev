@@ -153,7 +153,7 @@ function Work() {
       <section className="block">
         <div className="row">
           <h2>GitHub projects</h2>
-          <a className="under" href={PROFILE.github + '?tab=repositories'}>
+          <a className="under" href={PROFILE.github + '?tab=repositories'} target="_blank" rel="noopener noreferrer">
             Browse all <ArrowUpRight />
           </a>
         </div>
@@ -161,7 +161,7 @@ function Work() {
           <a
             className="entry repo"
             key={repo}
-            href={PROFILE.github + '/' + repo}
+            href={PROFILE.github + '/' + repo} target="_blank" rel="noopener noreferrer"
           >
             <h3>{repo.replaceAll('-', ' ')}</h3>
             <p>{summary}</p>
@@ -187,10 +187,10 @@ function CaseStudy({ index }: { index: number }) {
         <h1>{project.title}</h1>
         <p className="lead">{project.summary}</p>
         <div className="actions">
-          <a className="primary" href={project.links?.github}>
+          <a className="primary" href={project.links?.github} target="_blank" rel="noopener noreferrer">
             <Github /> Source code
           </a>
-          <a className="secondary" href={project.links?.live}>
+          <a className="secondary" href={project.links?.live} target="_blank" rel="noopener noreferrer">
             Live site <ArrowUpRight />
           </a>
         </div>
