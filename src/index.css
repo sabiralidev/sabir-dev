@@ -802,7 +802,6 @@ footer .row {
     .block > h2,
     .block > .row,
     .block > .split,
-    .services > div,
     .entry,
     .detail,
     .profiles a,
@@ -816,6 +815,25 @@ footer .row {
       animation: lift linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 28%;
+    }
+    @keyframes service-arrive {
+      from {
+        transform: perspective(900px) translate3d(0, 30px, -85px) rotateX(18deg);
+        opacity: .45;
+      }
+      to {
+        transform: perspective(900px) translate3d(0, 0, 0) rotateX(0);
+        opacity: 1;
+      }
+    }
+    .services > div {
+      animation: service-arrive ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 27%;
+    }
+    @media (min-width: 960px) {
+      .services > div:nth-child(2) { animation-range-end: cover 31%; }
+      .services > div:nth-child(3) { animation-range-end: cover 35%; }
     }
     .cover,
     .form-area,
@@ -1427,11 +1445,39 @@ footer .row {
   .services > div {
     padding: clamp(22px, 2.5vw, 42px);
     border: 1px solid var(--line);
-    background: linear-gradient(145deg,#232224,#151514);
-    border-radius: 16px;
-    transition: border-color .3s;
+    position: relative;
+    background:
+      radial-gradient(ellipse at top left, #ff793e17, transparent 65%),
+      linear-gradient(145deg, #232224, #151514);
+    border-radius: 20px;
+    box-shadow: inset 0 1px #ffffff0d, 0 12px 28px #0002;
+    transition: border-color .3s, box-shadow .3s;
   }
-  .services > div:hover { border-color: var(--accent); }
+  .services > div::before {
+    content: "";
+    position: absolute;
+    inset: 1px 1px auto auto;
+    width: 42%;
+    height: 36%;
+    border-top-right-radius: inherit;
+    background: radial-gradient(circle, #ff945980 1px, transparent 1.3px) center / 12px 12px;
+    mask-image: radial-gradient(ellipse at top right, black, transparent 75%);
+    pointer-events: none;
+  }
+  .services svg {
+    box-sizing: content-box;
+    padding: 12px;
+    border: 1px solid #ff793e50;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #ff793e24, #ff793e06);
+    box-shadow: inset 0 1px #ffffff14, 0 5px 12px #0002;
+  }
+  @media (hover: hover) {
+    .services > div:hover {
+      border-color: #ff793e99;
+      box-shadow: inset 0 1px #ff793e33, 0 16px 36px #0005;
+    }
+  }
   .project .row svg {
     width: 44px;
     height: 44px;
