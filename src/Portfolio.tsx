@@ -88,6 +88,9 @@ export function Services() {
           return (
             <div key={name}>
               <Icon />
+              <span className="service-model" aria-hidden="true">
+                <i /><i /><i />
+              </span>
               <h3>{name}</h3>
               <p>{text}</p>
             </div>
