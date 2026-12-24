@@ -33,17 +33,24 @@ export const repositories = [
 
 export const roles = [
   [
-    'Jan 2026 – Present',
-    'NACTA / NIFTAC',
-    'Full-stack engineering intern',
-    'On site',
-    'I build monitoring dashboards and reporting tools for a federal government organization. My work spans the React interface, Node.js services and the database queries behind each report.',
+    'Nov 2026 – Present',
+    'BrandUpCrew',
+    'Co-Founder',
+    'Punjab, Pakistan · On-site · Self-employed',
+    'I founded BrandUpCrew in November 2026 and moved into the Co-Founder role that same month. I lead business development, manage client relationships and oversee the delivery of web applications and custom software.',
   ],
   [
-    'Oct – Dec 2025',
-    'Project Starlit M3',
-    'Full-stack web developer',
-    'Remote',
+    'Jan 2026 – Aug 2026',
+    'NACTA',
+    'Full Stack Engineer',
+    'Islamabad, Pakistan · On-site · Full-time',
+    'I built and maintained monitoring dashboards and reporting tools for Pakistan’s National Counter Terrorism Authority (NACTA). I developed React interfaces, Node.js services and the database queries behind each report.',
+  ],
+  [
+    'Oct 2025 – Jan 2026',
+    'Project Starlit',
+    'Full Stack Engineer',
+    'Remote · Full-time',
     'I connected Google Gemini to a web application and integrated Stripe payments with a credit system. I worked on the APIs that track how people use those credits.',
   ],
   [
