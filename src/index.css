@@ -85,7 +85,7 @@ main:focus {
   top: 10px;
 }
 .container {
-  width: min(85%, 1320px);
+  width: 90%;
   margin-inline: auto;
 }
 .site-header,
@@ -845,9 +845,6 @@ footer .row {
   }
 }
 @media (max-width: 1080px) {
-  .container {
-    width: 89%;
-  }
   .hero {
     max-height: 85vw;
   }
@@ -943,9 +940,6 @@ footer .row {
   }
 }
 @media (max-width: 740px) {
-  .container {
-    width: 88%;
-  }
   .site-header {
     height: 78px;
   }
