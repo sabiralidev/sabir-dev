@@ -33,28 +33,28 @@ export const repositories = [
 
 export const roles = [
   [
-    'Nov 2026 – Present',
+    'Nov 2026 to Present',
     'BrandUpCrew',
     'Co-Founder',
     'Punjab, Pakistan · On-site · Self-employed',
     'I founded BrandUpCrew in November 2026 and moved into the Co-Founder role that same month. I lead business development, manage client relationships and oversee the delivery of web applications and custom software.',
   ],
   [
-    'Jan 2026 – Aug 2026',
+    'Jan 2026 to Aug 2026',
     'NACTA',
     'Full Stack Engineer',
     'Islamabad, Pakistan · On-site · Full-time',
     'I built and maintained monitoring dashboards and reporting tools for Pakistan’s National Counter Terrorism Authority (NACTA). I developed React interfaces, Node.js services and the database queries behind each report.',
   ],
   [
-    'Oct 2025 – Jan 2026',
+    'Oct 2025 to Jan 2026',
     'Project Starlit',
     'Full Stack Engineer',
     'Remote · Full-time',
     'I connected Google Gemini to a web application and integrated Stripe payments with a credit system. I worked on the APIs that track how people use those credits.',
   ],
   [
-    'Jul 2024 – Sep 2025',
+    'Jul 2024 to Sep 2025',
     'Evoxty Marketing Agency',
     'Full-stack web developer',
     'Chakwal',
@@ -98,7 +98,7 @@ export const services = [
 export const education = [
   ['Sep 2021', 'ICS · Computer Science', 'Superior College, Chakwal'],
   [
-    '2019 – 2021',
+    '2019 to 2021',
     'Matriculation · Computer Science',
     'Jinnah Public High School, Chakwal',
   ],
