@@ -106,14 +106,14 @@ export function Writing() {
     <section className="block">
       <div className="row">
         <h2>Writing</h2>
-        <a className="under" href={PROFILE.substack}>
+        <a className="under" href={PROFILE.substack} target="_blank" rel="noopener noreferrer">
           Substack <ArrowUpRight />
         </a>
       </div>
       {articles.map(([title, slug]) => (
         <a
           key={slug}
-          href={PROFILE.devto + '/' + slug}
+          href={PROFILE.devto + '/' + slug} target="_blank" rel="noopener noreferrer"
           className="entry article"
         >
           <BookOpen />
@@ -184,7 +184,7 @@ export function Bio({ home = false }: { home?: boolean }) {
         )}
         <p className="lead">
           I’m a full-stack engineer based in Chakwal, Pakistan, and a co-founder
-          of <a href="https://github.com/BrandUpCrew">BrandUpCrew</a>.
+          of <a href="https://brandupcrew.com" target="_blank" rel="noopener noreferrer">BrandUpCrew</a>.
         </p>
         <p>
           I started out building tools for wallet transfers and referrals. That
