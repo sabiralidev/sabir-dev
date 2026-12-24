@@ -145,11 +145,20 @@ export function Bio({ home = false }: { home?: boolean }) {
   return (
     <section className={home ? 'block split bio' : 'mast split bio'}>
       {home ? (
-        <div>
+        <div className="bio-art">
           <div className="eyebrow">About me</div>
           <h2>
             Behind the code<span>.</span>
           </h2>
+          <svg aria-hidden="true" viewBox="0 0 500 160" preserveAspectRatio="none">
+            {Array.from({ length: 17 }, (_, i) => (
+              <path
+                key={i}
+                pathLength="100"
+                d={`M-5 ${45 + i * 8} C160 ${220 - i * 6} 340 ${115 - i * 7} 505 ${12 + i * 9}`}
+              />
+            ))}
+          </svg>
         </div>
       ) : (
         <img
