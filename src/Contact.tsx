@@ -73,7 +73,7 @@ export function Contact() {
               Building a storefront, mobile app or dashboard? Send me your
               requirements and milestones through Upwork.
             </p>
-            <a className="under" href={PROFILE.upwork}>
+            <a className="under" href={PROFILE.upwork} target="_blank" rel="noopener noreferrer">
               View Upwork profile <ArrowUpRight />
             </a>
           </div>
@@ -83,7 +83,7 @@ export function Contact() {
               For a team opportunity, include the stack, location and what the
               team is building. You can also reach me on LinkedIn.
             </p>
-            <a className="under" href={PROFILE.linkedin}>
+            <a className="under" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">
               Connect on LinkedIn <ArrowUpRight />
             </a>
           </div>
@@ -110,7 +110,7 @@ export function Contact() {
           <summary>Where can I review your code?</summary>
           <p>
             Visit <a href="/work">my work</a> for project walkthroughs and links
-            to the source code, or browse <a href={PROFILE.github}>GitHub</a>.
+            to the source code, or browse <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
         </details>
       </section>
