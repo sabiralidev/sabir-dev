@@ -85,7 +85,7 @@ function Home() {
           <div className="row">
             <h2>Experience</h2>
             <a className="under" href="/experience">
-              Full résumé <ArrowRight />
+              Full resume <ArrowRight />
             </a>
           </div>
           {roles.map(([date, company, role]) => (
@@ -288,7 +288,7 @@ function Experience() {
         <div className="actions">
           <Resume />
           <button className="under" data-print="">
-            <Printer /> Print résumé
+            <Printer /> Print resume
           </button>
         </div>
       </section>
