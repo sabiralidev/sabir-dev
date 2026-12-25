@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { Profiles } from './Links';
 import { LocalTime } from './Hero';
@@ -109,7 +110,7 @@ export function Contact() {
         <details>
           <summary>Where can I review your code?</summary>
           <p>
-            Visit <a href="/work">my work</a> for project walkthroughs and links
+            Visit <Link to="/work">my work</Link> for project walkthroughs and links
             to the source code, or browse <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
           </p>
         </details>

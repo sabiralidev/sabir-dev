@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowUpRight, Download, Globe2 } from 'lucide-react';
 import { Social } from './Links';
 
@@ -85,9 +86,9 @@ export function Hero() {
             I build web and mobile apps, from the interfaces people use to the APIs that power them.
           </p>
           <div className="actions">
-            <a className="primary" href="/work">
+            <Link className="primary" to="/work">
               View my work <ArrowUpRight />
-            </a>
+            </Link>
             <a
               className="secondary"
               href="/Sabir%20Resume.pdf"

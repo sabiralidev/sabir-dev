@@ -1,3 +1,4 @@
+import { StaticRouter } from 'react-router-dom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import App from './App';
 import { paths, metadata } from './routes';
@@ -45,6 +46,10 @@ export function render(path: string) {
       )}
     </>,
   );
-  const body = renderToStaticMarkup(<App path={path} />);
+  const body = renderToStaticMarkup(
+    <StaticRouter location={path}>
+      <App path={path} />
+    </StaticRouter>,
+  );
   return { head, body };
 }

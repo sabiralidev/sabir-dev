@@ -8,7 +8,7 @@ Use Node.js 24. Install with `npm ci`, run `npm run dev` locally and use `npm ru
 
 ## Pages
 
-Home, Work, About, Experience, Contact and individual project pages use native page navigation. React generates complete HTML and metadata at build time. Only the small interaction module in `src/main.ts` runs in the browser. The Vite dev server uses the same renderer. Vercel serves `dist` and the separate `api/contact.ts` function. Keep the actual 404 response for unknown URLs. The client maps old homepage fragments such as `/#projects` to the corresponding page.
+Home, Work, About, Experience, Contact and individual project pages use React Router NavLink and Link in pre-rendered templates. The browser fetches internal pages and swaps the page content and metadata, with native navigation as a fallback. React generates complete HTML and metadata at build time. Only the small interaction module in `src/main.ts` runs in the browser. The Vite dev server uses the same renderer. Vercel serves `dist` and the separate `api/contact.ts` function. Keep the actual 404 response for unknown URLs. The client maps old homepage fragments such as `/#projects` to the corresponding page.
 
 - Edit the profile in `src/config/profile.ts`, career and repository entries in `data.ts`, and case studies in `projects.json`. The slugs are public URLs.
 - Update page descriptions and schema in `src/routes.ts`. The build generates the sitemap and social preview in `dist`.

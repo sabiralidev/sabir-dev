@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -52,14 +53,14 @@ export function Projects({ home = false }: { home?: boolean }) {
       <div className="row">
         <h2>{home ? 'Selected work' : 'Case studies'}</h2>
         {home && (
-          <a className="under" href="/work">
+          <Link className="under" to="/work">
             All projects <ArrowRight />
-          </a>
+          </Link>
         )}
       </div>
       <div className="projects">
         {PROJECTS.map((p) => (
-          <a key={p.id} href={'/projects/' + p.slug} className="project">
+          <Link key={p.id} to={'/projects/' + p.slug} className="project">
             <div className={'cover ' + p.id}>
               <ProjectImage project={p} lazy={home} />
             </div>
@@ -70,7 +71,7 @@ export function Projects({ home = false }: { home?: boolean }) {
             <p>
               {p.category} · {p.stack.slice(0, 2).join(' · ')}
             </p>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
@@ -192,10 +193,10 @@ export function Bio({ home = false }: { home?: boolean }) {
           they tell what happened? What if the connection drops?
         </p>
         <div className="actions">
-          <a className="under" href={home ? '/about' : '/experience'}>
+          <Link className="under" to={home ? '/about' : '/experience'}>
             {home ? 'More about me' : 'My experience'}
             <ArrowRight />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

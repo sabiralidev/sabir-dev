@@ -1,3 +1,4 @@
+import { Link, NavLink } from 'react-router-dom';
 import {
   ArrowUpRight,
   ArrowRight,
@@ -34,9 +35,9 @@ import { Contact } from './Contact';
 function Header({ path }: { path: string }) {
   return (
     <header className="site-header container">
-      <a href="/" className="logo">
+      <Link to="/" className="logo">
         <img width="72" height="40" src="/favicon.svg" alt="Sabir Ali home" />
-      </a>
+      </Link>
       <button
         className="toggle"
         aria-controls="menu"
@@ -48,10 +49,9 @@ function Header({ path }: { path: string }) {
       </button>
       <nav id="menu" aria-label="Main">
         {sections.slice(0, -1).map(([href, label]) => (
-          <a
+          <NavLink
             key={href}
-            href={href}
-            aria-current={path === href ? 'page' : undefined}
+            to={href}
             className={
               path.startsWith('/projects/') && href === '/work'
                 ? 'parent'
@@ -59,16 +59,15 @@ function Header({ path }: { path: string }) {
             }
           >
             {label}
-          </a>
+          </NavLink>
         ))}
       </nav>
-      <a
+      <NavLink
         className="talk"
-        href="/contact"
-        aria-current={path === '/contact' ? 'page' : undefined}
+        to="/contact"
       >
         Let’s talk <ArrowUpRight />
-      </a>
+      </NavLink>
     </header>
   );
 }
@@ -84,17 +83,17 @@ function Home() {
         <section className="block">
           <div className="row">
             <h2>Experience</h2>
-            <a className="under" href="/experience">
+            <Link className="under" to="/experience">
               Full resume <ArrowRight />
-            </a>
+            </Link>
           </div>
           {roles.map(([date, company, role]) => (
-            <a className="entry job-row" href="/experience" key={company}>
+            <Link className="entry job-row" to="/experience" key={company}>
               <small>{date}</small>
               <h3>{company}</h3>
               <span>{role}</span>
               <ArrowUpRight />
-            </a>
+            </Link>
           ))}
         </section>
       </div>
@@ -143,9 +142,9 @@ function Work() {
                   <p>{current.challenges}</p>
                 </div>
               </div>
-              <a className="under" href={'/projects/' + current.slug}>
+              <Link className="under" to={'/projects/' + current.slug}>
                 View case study <ArrowRight />
-              </a>
+              </Link>
             </div>
           ))}
         </div>
@@ -181,9 +180,9 @@ function CaseStudy({ index }: { index: number }) {
   return (
     <article className="container inner">
       <section className="mast">
-        <a className="back" href="/work">
+        <Link className="back" to="/work">
           <ArrowLeft /> All projects
-        </a>
+        </Link>
         <h1>{project.title}</h1>
         <p className="lead">{project.summary}</p>
         <div className="actions">
@@ -219,10 +218,10 @@ function CaseStudy({ index }: { index: number }) {
           </ul>
         </div>
       </section>
-      <a className="under next" href={'/projects/' + next.slug}>
+      <Link className="under next" to={'/projects/' + next.slug}>
         Next project · {next.title}
         <ArrowRight />
-      </a>
+      </Link>
     </article>
   );
 }
@@ -351,9 +350,9 @@ function Page({ path }: { path: string }) {
       <h1>
         Page missing<span>.</span>
       </h1>
-      <a className="primary" href="/">
+      <Link className="primary" to="/">
         Back home <ArrowRight />
-      </a>
+      </Link>
     </div>
   );
 }
@@ -374,9 +373,9 @@ export default function App({ path }: { path: string }) {
       </main>
       <footer className="container">
         {path !== '/contact' && (
-          <a className="invite" href="/contact">
+          <Link className="invite" to="/contact">
             Let’s talk <ArrowUpRight />
-          </a>
+          </Link>
         )}
         <div className="row">
           <a href={'mailto:' + PROFILE.email}>{PROFILE.email}</a>
