@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Download, Globe2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, CodeXml, Download, Globe2, Terminal } from 'lucide-react';
 import { Social } from './Links';
 
 export function LocalTime() {
@@ -38,11 +38,7 @@ function Portrait() {
           </clipPath>
         </defs>
       </svg>
-      <svg className="medallion" viewBox="-300 -300 600 600" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, i) => (
-          <rect key={i} transform={`rotate(${i * 18})`} x="-33" y="-298" width="66" height="596" rx="7" />
-        ))}
-      </svg>
+      <div className="medallion" aria-hidden="true" />
       <div className="portrait-window">
         <div className="portrait-frame">
           <img
@@ -55,19 +51,16 @@ function Portrait() {
           />
         </div>
       </div>
-      <svg className="seal" viewBox="-65 -65 130 130" aria-hidden="true">
-        <circle r="63" fill="#171715" stroke="#faf7ee" strokeWidth="3" />
-        <path id="ring" d="M0,-45 a45,45 0 1,1 0,90 a45,45 0 1,1 0,-90" fill="none" />
-        <text fill="white" fontSize="11" fontWeight="700" letterSpacing="1.7">
-          <textPath href="#ring" textLength="281">FULL-STACK • ENGINEER • SABIR ALI • </textPath>
-        </text>
-        <path d="M-15 -11L-28 0L-15 11M15 -11L28 0L15 11M6 -19L-6 19"
-          stroke="#ff682e" strokeWidth="5" fill="none" />
-      </svg>
-      <svg className="sketch" viewBox="0 0 130 90" fill="none" aria-hidden="true">
-        <path d="M5 8 Q13 44 46 43 C82 42 68 4 49 25 S51 92 120 64 M98 53L122 63L104 82"
-          stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
+      {[Terminal, CodeXml].map((Icon, index) => (
+        <div key={index} className={index ? 'hero-key code-key' : 'hero-key terminal-key'} aria-hidden="true">
+          <div className="key-body">
+            {Array.from({ length: 9 }, (_, depth) => (
+              <span key={depth} style={{ transform: `translateZ(${depth * 1.5}px)` }} />
+            ))}
+            <div className="key-face"><Icon strokeWidth={2.5} /></div>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

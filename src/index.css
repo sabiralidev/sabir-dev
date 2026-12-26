@@ -232,10 +232,86 @@ nav a.parent::after {
 }
 .medallion {
   position: absolute;
-  inset: 5% 0 auto;
-  width: 100%;
-  height: 100%;
-  fill: #ff5925;
+  inset: 6% 1% -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 16%, #ffad61, #ff601e 48%, #cc390a 92%);
+  box-shadow: inset 0 2px 4px #ffde9d, inset 0 -8px 18px #ad270c55;
+}
+.medallion::before, .medallion::after {
+  content: '';
+  position: absolute;
+  inset: -2.5%;
+  border-radius: inherit;
+  border: 1px solid #e05b2540;
+}
+.medallion::after {
+  border-color: transparent;
+  border-top-color: #ff6127;
+  rotate: -35deg;
+}
+.hero-key {
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  perspective: 520px;
+  pointer-events: none;
+}
+.terminal-key {
+  left: 0;
+  top: 10%;
+  --angle: -16deg;
+  --side: #8b2607;
+  --rim: #ff9250;
+  --surface: linear-gradient(140deg, #ff9d51, #ff641f 44%, #ee450b);
+  color: #28170e;
+}
+.code-key {
+  right: 2%;
+  bottom: 6%;
+  --angle: 14deg;
+  --side: #111114;
+  --rim: #656568;
+  --surface: linear-gradient(140deg, #525256, #262629 50%, #161618);
+  color: #ff813d;
+}
+.key-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--angle)) rotateX(22deg) rotateY(-18deg);
+}
+.key-body > span, .key-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24%;
+  background: linear-gradient(120deg, var(--rim), var(--side) 38%, var(--side) 70%, var(--rim));
+}
+.key-body > span:first-child { box-shadow: 0 14px 21px #200e0638; }
+.key-face {
+  transform: translateZ(13px);
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  box-shadow: inset 0 2px 2px #ffffff85, inset 0 -2px 2px #0004, inset 1px 0 1px #fff5;
+}
+.key-face svg {
+  width: 59%;
+  height: 59%;
+  filter: drop-shadow(0 1px 0 #ffffff40);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .medallion::after { animation: rim-spin 11s linear infinite; }
+  .hero-key {
+    transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg));
+    transition: transform .2s ease-out;
+  }
+  .key-body { animation: key-drift 4s ease-in-out infinite alternate; }
+  .code-key .key-body { animation-delay: -3s; animation-duration: 4.8s; }
+  @keyframes rim-spin { to { rotate: 325deg; } }
+  @keyframes key-drift {
+    from { transform: translateY(6%) rotateZ(var(--angle)) rotateX(25deg) rotateY(-23deg); }
+    to { transform: translateY(-8%) rotateZ(calc(var(--angle) + 7deg)) rotateX(9deg) rotateY(17deg); }
+  }
 }
 .portrait-window {
   position: absolute;
@@ -247,9 +323,6 @@ nav a.parent::after {
   position: absolute;
   inset: -9% -11% auto;
 }
-.seal, .sketch { position: absolute; height: auto; }
-.seal { width: 25%; right: -1%; bottom: 4%; rotate: -14deg; }
-.sketch { width: 22%; left: -12%; top: 3%; }
 .hero-portrait {
   width: 100%;
   clip-path: url(#silhouette);
@@ -727,11 +800,6 @@ footer .row {
     transform: perspective(1000px) translate3d(0, 11%, -65px) rotateY(-24deg) rotate(65deg);
   }
 }
-@keyframes path-out {
-  to {
-    transform: perspective(950px) translate3d(-4%, -4%, 85px) rotate(180deg);
-  }
-}
 @keyframes title-out {
   to {
     transform: perspective(1100px) translate3d(0, -12%, -56px) rotateX(-8deg);
@@ -773,8 +841,7 @@ footer .row {
     }
     .intro,
     .medallion,
-    .portrait-window,
-    .seal {
+    .portrait-window {
       animation: title-out linear both;
       animation-timeline: --hero;
       animation-range: exit 0% exit 92%;
@@ -784,9 +851,6 @@ footer .row {
     }
     .portrait-window {
       animation-name: portrait-out;
-    }
-    .seal {
-      animation-name: path-out;
     }
     .mast:not(:has(.case)) h1 {
       animation: title-out linear both;
@@ -1495,7 +1559,6 @@ footer .row {
   .intro h1 { font-size: min(21vw, 12svh, 110px); }
   .portrait-stage { width: min(84%, 36svh, 385px); }
   .bar { padding-top: 14px; }
-  .sketch { left: -7%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project .cover img { transform: none; }
