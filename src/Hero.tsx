@@ -47,7 +47,7 @@ function Portrait() {
         <div className="portrait-frame">
           <img
             className="hero-portrait"
-            src="/Sabir.webp"
+            src="/Sabir-current.png"
             width={992}
             height={1030}
             alt="Sabir Ali"
