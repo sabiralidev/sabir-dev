@@ -167,7 +167,7 @@ export function Bio({ home = false }: { home?: boolean }) {
       ) : (
         <img
           className="portrait"
-          src="/Sabir.webp"
+          src="/Sabir-current.png"
           width={992}
           height={1030}
           alt="Sabir Ali"
